@@ -31,6 +31,7 @@ h1,h2,h3,p{margin:0}a{color:var(--navy)}
 .pick{flex-basis:100%;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}.pick p{color:var(--muted);font-size:14px}
 .skills{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .skill{display:grid;gap:2px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.skill:hover{border-color:var(--navy)}.skill:disabled{opacity:.5}.skill span{color:var(--muted);font-size:14px}.skill .tag{color:var(--orange);font-weight:600}
+.thanks{background:#e8f5ee;border:1px solid #b9dfc9;color:#14532d;border-radius:12px;padding:16px 18px;display:grid;gap:6px}.tag.ok{color:var(--ok);font-weight:600}
 .empty{color:var(--muted)}.score{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
 /* listening */
 .player{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:9px 14px;background:#fff;border-bottom:1px solid var(--line)}.player label{display:inline-flex;gap:6px;align-items:center;font-size:14px}.player input[type=range]{accent-color:var(--navy)}.player .seek{flex:1 1 180px;min-width:120px}.player .vol{width:90px}.player .time{font-variant-numeric:tabular-nums;white-space:nowrap}.player select{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff}.player progress{flex:1 1 160px;height:10px;accent-color:var(--navy)}
@@ -189,6 +190,7 @@ var MODE = { practice: "Practice", simulation: "Simulation" };
 async function home() {
   stopExam();
   app.style.height = "";
+  document.title = "IELTS tests | Ammar Academy";
   show("Loading…", "load");
   var data;
   try { data = await api("GET", "exams/"); }
@@ -243,8 +245,141 @@ async function home() {
   show(h("div", { class: "home" },
     h("header", {}, h("h1", {}, "IELTS tests"), h("a", { href: "/real-tests" }, "Back to Real Tests")),
     lists.length ? lists : h("p", { class: "empty" }, "No tests are open for you now. They open with the IELTS course."),
+    h("div", { class: "row" }, h("div", {}, h("b", {}, "Free placement test"), h("p", {}, "Not sure of your level? Take the four parts, and our team sends you a report with the course we advise.")),
+      h("div", { class: "acts" }, h("a", { class: "btn", href: "#/placement" }, "Open"))),
     results.length ? h("section", { class: "list" }, h("h2", {}, "Your results"), results) : null,
     h("p", { class: "empty" }, "Practice tests by Ammar Academy. Not affiliated with IELTS. Bands are estimates.")), "");
+}
+
+/* ---------- placement test ---------- */
+// Free for every student with an account, twice in 3 months. Each part is a
+// timed attempt on the usual exam screens; the marks go to our teachers, who
+// send the report, so the student never sees a score here.
+var justDone = null;
+function dayOf(iso) { return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }); }
+function placementPage(kids) {
+  return h("div", { class: "home" },
+    h("header", {}, h("h1", {}, "Free placement test"), h("a", { href: "/" }, "Back to the site")),
+    kids,
+    h("p", { class: "empty" }, "By Ammar Academy. Not affiliated with IELTS. Your level is an estimate from one sitting."));
+}
+function about(k) { return many(k.question_count, k.skill === "writing" ? "task" : "question") + ", " + k.minutes + " min"; }
+function totalMinutes(skills) { return skills.reduce(function (t, k) { return t + k.minutes; }, 0); }
+function times(n) { return n === 1 ? "once" : n === 2 ? "twice" : n + " times"; }
+function hours(m) { return m < 60 ? m + " minutes" : Math.floor(m / 60) + " h " + pad(m % 60) + " min"; }
+
+async function placementHome() {
+  stopExam();
+  app.style.height = "";
+  document.title = "Free placement test | Ammar Academy";
+  show("Loading…", "load");
+  var data;
+  try { data = await api("GET", "placement/"); }
+  catch (e) {
+    if (e.status === 401) {
+      show(placementPage([
+        h("p", {}, "Find your English level with the same four parts as the IELTS exam. It’s free for everyone with an Ammar Academy account."),
+        h("p", { class: "acts" }, h("a", { class: "btn main", href: "/login" }, "Sign in"), " ", h("a", { class: "btn", href: "/register" }, "Create an account"))]), "");
+    } else {
+      show(placementPage([h("p", {}, "The placement test didn’t load. Check your connection."),
+        h("p", {}, h("button", { class: "btn main", onclick: placementHome }, "Try again"))]), "");
+    }
+    return;
+  }
+  var done = justDone; justDone = null;
+  var kids = [];
+  var finished = done && !data.sitting && data.history.length;
+  if (finished) {
+    kids.push(h("section", { class: "thanks", role: "status" },
+      h("h2", {}, "Thank you, you finished the placement test"),
+      h("p", {}, "Our teachers mark your Writing and Speaking. Then our team contacts you with your report: your level in each part and the course we advise.")));
+  } else if (done) {
+    kids.push(h("p", { class: "thanks", role: "status" }, SKILL[done] + " is submitted. Thank you."));
+  }
+  if (data.sitting) {
+    var s = data.sitting, left = s.skills.filter(function (k) { return k.state !== "submitted"; }).length;
+    kids.push(h("section", { class: "list" },
+      h("h2", {}, "Your placement test"),
+      h("p", { class: "empty" }, "Take each part once, in any order, on the same day or on different days. Each part is timed from when you start it."),
+      s.skills.map(function (k) {
+        var state = k.state === "submitted" ? h("span", { class: "tag ok" }, "Done") :
+          h("button", { class: "btn" + (k.state === "in_progress" ? " main" : ""), onclick: function (e) { placementSkill(k, e.currentTarget); } }, k.state === "in_progress" ? "Continue" : "Start");
+        return h("div", { class: "row" }, h("div", {}, h("b", {}, SKILL[k.skill]), h("p", {}, about(k))), h("div", { class: "acts" }, state));
+      }),
+      left ? null : h("p", { class: "empty" }, "All parts are submitted.")));
+  } else if (finished) {
+    kids.push(h("p", {}, h("a", { class: "btn main", href: "/" }, "Back to the site")));
+  } else if (!data.exams.length) {
+    kids.push(h("p", {}, "The placement test isn’t open yet. Please check again soon."));
+  } else {
+    var exam = data.exams[0];
+    var intro = [
+      h("p", {}, "The same four parts as the IELTS exam, timed as on the exam day: " + hours(totalMinutes(exam.skills)) + " in all. You can take the parts on different days."),
+      h("p", {}, "You don’t get a score at the end. Our teachers mark your test, and our team sends you a report with your level and the course we advise."),
+      h("div", { class: "skills" }, exam.skills.map(function (k) {
+        return h("div", { class: "skill" }, h("b", {}, SKILL[k.skill]), h("span", {}, about(k)));
+      }))];
+    if (data.tries_left > 0) {
+      intro.push(h("p", { class: "empty" }, "You can take it " + times(data.tries_per_window) + " in " + Math.round(data.window_days / 30) + " months. Tries left: " + data.tries_left + "."),
+        h("p", {}, h("button", { class: "btn main", onclick: function (e) { startPlacement(exam, data, e.currentTarget); } }, "Start the placement test")));
+    } else {
+      intro.push(h("p", {}, "You took it " + times(data.tries_per_window) + " in the last " + Math.round(data.window_days / 30) + " months." + (data.next_try_at ? " You can take it again from " + dayOf(data.next_try_at) + "." : "")));
+    }
+    kids.push(h("section", { class: "list" }, intro));
+  }
+  if (data.history.length && !finished) {
+    kids.push(h("section", { class: "list" }, h("h2", {}, "Placement tests you took"),
+      data.history.map(function (x) {
+        return h("div", { class: "row" }, h("div", {}, h("b", {}, x.title), h("p", {}, "Finished on " + dayOf(x.finished_at))), h("span", { class: "empty" }, "Our team sends you the report"));
+      })));
+  }
+  show(placementPage(kids), "");
+}
+
+async function startPlacement(exam, data, button) {
+  var ok = await dialog("Start the placement test?", "This uses one of your " + data.tries_left + " tr" + (data.tries_left === 1 ? "y" : "ies") + ". Then you take the four parts, each one when you are ready.", [{ label: "Not now", value: false }, { label: "Start", value: true, main: true }]);
+  if (!ok) return;
+  button.disabled = true;
+  try { await api("POST", "placement/start/", { exam_id: exam.id }); }
+  catch (e) {
+    button.disabled = false;
+    if (e.status === 401) { await signIn(); return placementHome(); }
+    var text = e.status === 403 ? "Only student accounts can take the placement test."
+      : e.data && e.data.code === "no_tries_left" ? "You have no tries left for now."
+      : "Check your connection and try again.";
+    await dialog("The placement test didn’t start", text, [{ label: "OK", value: true, main: true }]);
+  }
+  placementHome();
+}
+
+async function placementSkill(k, button) {
+  if (k.state === "not_started") {
+    if (k.skill === "speaking" && !canRecord()) {
+      await dialog("This browser can’t record", "Open this page in Chrome, Edge or Safari to take the Speaking part.", [{ label: "OK", value: true, main: true }]);
+      return;
+    }
+    var go = "test", listening = k.skill === "listening";
+    while (go === "test") {
+      go = await dialog("Start " + SKILL[k.skill] + "?", listening
+        ? "It takes about " + k.minutes + " minutes. Each recording plays once and can’t be paused. Check your sound first."
+        : k.skill === "speaking"
+        ? "It takes about " + k.minutes + " minutes. Find a quiet place. You answer one question at a time, the recording stops when its time ends, and each answer is recorded once."
+        : "You have " + k.minutes + " minutes. The clock keeps running if you close the page, and your answers are submitted when it ends.",
+        [{ label: "Not now", value: false }].concat(listening ? [{ label: "Play a test sound", value: "test" }] : [], [{ label: "Start", value: true, main: true }]));
+      if (go === "test") beep();
+    }
+    if (!go) return;
+  }
+  button.disabled = true;
+  try {
+    var a = await api("POST", "placement/skills/" + k.skill + "/start/");
+    location.hash = "/attempt/" + a.id;
+  } catch (e) {
+    button.disabled = false;
+    if (e.status === 401) { await signIn(); return placementHome(); }
+    await dialog("This part didn’t open", "Check your connection and try again.", [{ label: "OK", value: true, main: true }]);
+    placementHome();
+  }
 }
 
 function beep() {
@@ -319,6 +454,12 @@ async function openAttempt(id) {
 }
 
 async function setup(data) {
+  if (data.placement && data.submitted_at) {
+    store("ielts-" + data.id, null); store("ielts-check-" + data.id, null);
+    justDone = data.skill;
+    if (location.hash === "#/placement") placementHome(); else location.hash = "/placement";
+    return;
+  }
   var w = data.workspace || {};
   // Answers typed while offline that didn't reach the server.
   var kept = data.submitted_at ? null : store("ielts-" + data.id);
@@ -666,7 +807,7 @@ async function leave() {
     var text = S.deadline ? "The clock keeps running. You can come back while there is time." : "Your answers are saved. You can continue later.";
     if (!(await dialog("Leave the test?", text, [{ label: "Stay", value: false }, { label: "Leave", value: true, main: true }]))) return;
   }
-  location.hash = "";
+  location.hash = S.data.placement ? "/placement" : "";
 }
 function textName() { return S.listening ? "Transcript" : S.skill === "writing" ? "Task" : "Passage"; }
 function partName(i) { return (S.skill === "reading" ? "Passage " : S.skill === "writing" ? "Task " : "Part ") + (i + 1); }
@@ -1282,7 +1423,7 @@ function speaking(p) {
 function route() {
   var m = /^#\/attempt\/([0-9a-f-]{36})$/.exec(location.hash);
   if (document.getElementById("notes")) document.getElementById("notes").remove();
-  if (m) openAttempt(m[1]); else home();
+  if (m) openAttempt(m[1]); else if (location.hash === "#/placement") placementHome(); else home();
 }
 window.addEventListener("hashchange", route);
 route();
