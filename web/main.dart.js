@@ -17993,7 +17993,7 @@ return A.n(q.$0(),$async$ags)
 case 6:s=4
 break
 case 5:s=7
-return A.n(A.azI(new A.cdE(o,A.daC("66","educational_system@1.0.4+66")),new A.cdF(q)),$async$ags)
+return A.n(A.azI(new A.cdE(o,A.daC("67","educational_system@1.0.4+67")),new A.cdF(q)),$async$ags)
 case 7:case 4:return A.t(null,r)}})
 return A.u($async$ags,r)},
 agd(a){return A.d1E(a)},
@@ -51269,9 +51269,9 @@ for(;;)switch(s){case 0:n=a.a
 a.sa7J(n==null?null:n)
 if(a.fx==null){q=a.to.boC(a.rx)
 a.fx=q}n=a.fr
-a.fr=n==null?"educational_system@1.0.4+66":n
+a.fr=n==null?"educational_system@1.0.4+67":n
 n=a.p2
-a.p2=n==null?"66":n
+a.p2=n==null?"67":n
 if(a.T)a.at.push(new A.arY())
 n=a.at
 n.push(new A.aus())
@@ -93318,7 +93318,7 @@ l=t.B
 d.push(new A.oF(A.Co(n,o,j,l.a(A.J(a0).c.h(0,A.a_(m))).db.cN(B.K,g.b1(0,14,12,13))),j))
 if(a)d.push(new A.oF(A.Co(new A.biS(a0),A.O("assignments.title",j),j,l.a(A.J(a0).c.h(0,A.a_(m))).db.cN(B.K,g.b1(0,14,12,13))),j))
 if(A.aX(a0,j,f).w.a.a>=1024)d.push(new A.oF(A.Co(A.cCD(),A.O("landing.header.vocabulary_game",j),j,l.a(A.J(a0).c.h(0,A.a_(m))).db.bV(B.a_,g.b1(0,14,12,13),B.af)),j))
-if(A.aX(a0,j,f).w.a.a>=1024)o=!c||A.aX(a0,j,f).w.a.a>=1280
+if(A.aX(a0,j,f).w.a.a>=1024)o=!c||A.aX(a0,j,f).w.a.a>=1440
 else o=!1
 if(o)d.push(new A.oF(A.Co(A.dbe(),A.O("landing.header.placement_test",j),j,l.a(A.J(a0).c.h(0,A.a_(m))).db.bV(B.a_,g.b1(0,14,12,13),B.af)),j))
 if(A.aX(a0,j,f).w.a.a>=1024)d.push(new A.oF(A.Co(A.dbc(),A.O("landing.header.blog",j),j,l.a(A.J(a0).c.h(0,A.a_(m))).db.bV(B.a_,g.b1(0,14,12,13),B.af)),j))
