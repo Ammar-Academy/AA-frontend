@@ -5,7 +5,7 @@ Reads https://ammar-academy.com/api/blog/export/ and updates, inside web/:
   - blog/index.html and blog/<slug>/index.html for every published article
     (an article that is no longer published loses its page),
   - the /blog/ entries of sitemap.xml,
-  - the "## Blog (Arabic)" list in llms.txt (lines already there are kept).
+  - the "## Blog (Arabic)" list in llms.txt (rebuilt from the dashboard each run).
 
 Run by .github/workflows/publish-blog.yml. Prints what changed; changes
 nothing if the dashboard has no published article or the answer looks wrong.
@@ -112,7 +112,9 @@ def update_llms(posts: list[dict]) -> list[str]:
         found = re.match(r"- \[[^\]]*\]\(([^)]+)\)", line)
         if found:
             by_url[found.group(1)] = line
-    new_lines = index_line + [by_url.get(p["url"], f"- [{p['headline']}]({p['url']}): {p['description']}") for p in posts]
+    # Rebuilt from the dashboard every run, so an edited headline or description
+    # replaces its old line instead of keeping it.
+    new_lines = index_line + [f"- [{p['headline']}]({p['url']}): {p['description']}" for p in posts]
     block = "\n".join(new_lines) + "\n"
     if block == match.group(2):
         return []
