@@ -18,6 +18,19 @@
     <!-- AA-HOME: the bare homepage URL shows the static homepage (in <body>); every other path boots the app. -->
     <script>
       window.aaHome = location.pathname === "/" || location.pathname === "/index.html";
+      // A signed-in student gets the app's own home (their courses, progress
+      // and assignments) instead of the public homepage. Guests, teachers and
+      // search engines still get the static homepage.
+      try {
+        var aaAuth = localStorage.getItem("flutter.LocalAuthentication");
+        if (window.aaHome && aaAuth) {
+          var aaCreds = JSON.parse(aaAuth);
+          if (typeof aaCreds === "string") aaCreds = JSON.parse(aaCreds);
+          if (aaCreds && aaCreds.access && aaCreds.user && aaCreds.user.role === "student") {
+            window.aaHome = false;
+          }
+        }
+      } catch (err) {}
       if (window.aaHome) {
         document.documentElement.classList.add("aa-home");
         document.documentElement.setAttribute("lang", "en");
