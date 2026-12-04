@@ -75,7 +75,7 @@ mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
 .load{display:grid;place-items:center;height:100%;color:var(--muted)}
 /* math */
 .panes.solo .text,.panes.solo .divider{display:none}
-.fig{display:block;max-width:100%;height:auto;margin:.3em 0 1em;border-radius:6px;background:#fff}.figq{font-weight:600;margin-top:.6em}.figq.spot{display:inline-block;padding:0 6px}
+.fig{display:block;max-width:100%;height:auto;margin:.3em 0 1em;border-radius:6px;background:#fff}.qfig{max-height:55vh;width:auto;margin:.6em 0}
 .gtitle{font-weight:600;margin-bottom:.8em}.pane.text p.line{font-family:var(--serif);font-size:1.06em;margin:0 0 .6em}
 .tbl{border-collapse:collapse;margin:0 0 1.1em;font-family:var(--serif)}.tbl td{border:1px solid var(--line);padding:5px 14px;text-align:center}.tbl tr:first-child td{font-weight:700;background:var(--soft)}
 .qp p.pre{white-space:pre-line}.tex.block{display:block;margin:.3em 0}.katex{font-size:1.08em}
@@ -83,7 +83,7 @@ mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
 .typed{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.typed input{width:11em;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:1.02em;font-variant-numeric:tabular-nums;background:#fff}.typed input:focus{border-color:var(--navy)}.typed small{color:var(--muted);font-size:.85em}
 .typed.right input{border-color:var(--ok);background:#e3f4ea}.typed.wrong input{border-color:var(--bad);background:#fbe4e1}
 .sheet{max-width:min(900px,100%);max-height:100%;overflow:auto}.sheet img{width:100%;height:auto}
-@media(max-width:820px){.swap{display:inline-block}.divider{display:none}.panes[data-show=text] .qs,.panes[data-show=qs] .text{display:none}.pane,.pane.text{width:100%;padding:16px}.saved{min-width:0}.foot{flex-wrap:wrap}.nums{order:-1;flex-basis:100%}.bar{padding:8px 10px;gap:6px 8px}.bar .btn.small{padding:5px 9px;font-size:13px}.result{max-height:38vh;overflow-y:auto}.pane.text p.para{text-align:left}.panes.solo .qs{display:block}}
+@media(max-width:820px){.swap{display:inline-block}.divider{display:none}.panes[data-show=text] .qs,.panes[data-show=qs] .text{display:none}.pane,.pane.text{width:100%;padding:16px}.saved{min-width:0}.foot{flex-wrap:wrap}.nums{order:-1;flex-basis:100%}.bar{padding:8px 10px;gap:6px 8px}.bar .btn.small{padding:5px 9px;font-size:13px}.result{max-height:38vh;overflow-y:auto}.pane.text p.para{text-align:left}.panes.solo .qs{display:block}.qfig{max-height:40vh}}
 @media(prefers-reduced-motion:no-preference){.pane{scroll-behavior:smooth}}
 </style>
 </head>
@@ -270,7 +270,7 @@ async function home() {
           MODE[m] + (x.open["simulation-0"] ? " (continue)" : ""));
       }
       // One section: practice is the whole test, with nothing to pick.
-      if (math || x.modules.length < 2) {
+      if (x.modules.length < 2) {
         return h("button", { class: "btn", onclick: function (e) { begin(x, m, 0, e.currentTarget); } },
           MODE[m] + (going ? " (continue)" : ""));
       }
@@ -292,7 +292,7 @@ async function home() {
         })));
     }
     return h("div", { class: "row" },
-      h("div", {}, h("b", {}, x.title), h("p", {}, (math ? "Math" : "Literacy · " + many(x.modules.length, "module")) + " · " + many(x.question_count, "question") + " · " + x.minutes + " minutes")),
+      h("div", {}, h("b", {}, x.title), h("p", {}, (math ? "Math" : "Literacy") + (x.modules.length > 1 ? " · " + many(x.modules.length, "module") : "") + " · " + many(x.question_count, "question") + " · " + x.minutes + " minutes")),
       h("div", { class: "acts" }, buttons), practice ? pick : null);
   }
   var results = data.results.map(function (r) {
@@ -685,8 +685,9 @@ function numbers() {
 // underlined text, without the [12] of the questions.
 function paraText(pieces) { return pieces.map(function (x) { return "q" in x ? x.underline : x.text; }).join(""); }
 
-// A Math group: its heading, picture, text and tables, then the pictures of
-// its questions. With none of these, the questions take the whole width.
+// A Math group: its heading, picture, text and tables, shared by its
+// questions. With none of these, the questions take the whole width. A
+// question's own figure is with the question, between prompt and choices.
 function group() {
   var p = pas(), box = document.getElementById("text"), panes = document.getElementById("panes");
   var nodes = [];
@@ -700,12 +701,6 @@ function group() {
       return;
     }
     nodes.push(h("p", { class: "line" }, pieces.map(function (x) { return "q" in x ? "[" + x.q + "] " + x.underline : rich(x.text); })));
-  });
-  p.questions.forEach(function (q) {
-    if (!q.image) return;
-    var key = keyOf(mod().number, q.number);
-    nodes.push(h("p", { class: "figq", id: "m" + key }, "Question " + q.number),
-      h("img", { class: "fig", src: q.image, alt: "The figure of question " + q.number }));
   });
   box.replaceChildren.apply(box, nodes);
   var solo = !nodes.length;
@@ -874,7 +869,8 @@ function question(m, q) {
       r.explanation ? h("span", { class: "why" }, rich(r.explanation)) : null);
   }
   return h("div", { class: "q", id: "q" + key, onfocusin: function () { activate(q.number, true); }, onclick: function () { activate(q.number, true); } },
-    h("div", { class: "qp" }, h("span", { class: "n" }, q.number + "."), h("div", {}, h("p", { class: S.math ? "pre" : null }, rich(q.prompt)), opts, answer), flag));
+    h("div", { class: "qp" }, h("span", { class: "n" }, q.number + "."), h("div", {}, h("p", { class: S.math ? "pre" : null }, rich(q.prompt)),
+      q.image ? h("img", { class: "fig qfig", src: q.image, alt: "The figure of question " + q.number }) : null, opts, answer), flag));
 }
 
 /* ---------- routing ---------- */
