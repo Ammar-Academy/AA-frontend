@@ -8,8 +8,12 @@
 <title>EST tests | Ammar Academy</title>
 <link rel="icon" href="/favicon.ico">
 <!--
-  The EST Literacy exam screen: three modules of passages, the passage on the
-  left and its questions on the right, one timer for the whole test. One file
+  The EST exam screen. Literacy: three modules of passages, the passage on
+  the left and its questions on the right, one timer for the whole test.
+  Math: one section of question groups, what a group shares (a graph, a
+  table, data) and the pictures of its questions on the left, or the
+  questions across the whole width when there is nothing to show. Math is
+  written $x^2$ and shown with KaTeX; a fill-in question has a box to type in. One file
   on purpose: nginx caches .js and .css for a year, and this page has to be
   able to change. It talks to /api/est/ with the site's own sign-in cookies.
 -->
@@ -69,7 +73,17 @@ mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
 .shade{position:fixed;inset:0;z-index:50;background:#0e0f3bb3;display:grid;place-items:center;padding:18px}.box{background:#fff;border-radius:14px;padding:24px;max-width:460px;width:100%;display:grid;gap:14px}.box .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .result{background:var(--card);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;gap:12px 30px;flex-wrap:wrap;align-items:center}.big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.result small{display:block;color:var(--muted);font-size:13px}.skills{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);flex-basis:100%}
 .load{display:grid;place-items:center;height:100%;color:var(--muted)}
-@media(max-width:820px){.swap{display:inline-block}.divider{display:none}.panes[data-show=text] .qs,.panes[data-show=qs] .text{display:none}.pane,.pane.text{width:100%;padding:16px}.saved{min-width:0}.foot{flex-wrap:wrap}.nums{order:-1;flex-basis:100%}.bar{padding:8px 10px;gap:6px 8px}.bar .btn.small{padding:5px 9px;font-size:13px}.result{max-height:38vh;overflow-y:auto}.pane.text p.para{text-align:left}}
+/* math */
+.panes.solo .text,.panes.solo .divider{display:none}
+.fig{display:block;max-width:100%;height:auto;margin:.3em 0 1em;border-radius:6px;background:#fff}.figq{font-weight:600;margin-top:.6em}.figq.spot{display:inline-block;padding:0 6px}
+.gtitle{font-weight:600;margin-bottom:.8em}.pane.text p.line{font-family:var(--serif);font-size:1.06em;margin:0 0 .6em}
+.tbl{border-collapse:collapse;margin:0 0 1.1em;font-family:var(--serif)}.tbl td{border:1px solid var(--line);padding:5px 14px;text-align:center}.tbl tr:first-child td{font-weight:700;background:var(--soft)}
+.qp p.pre{white-space:pre-line}.tex.block{display:block;margin:.3em 0}.katex{font-size:1.08em}
+.opt .cimg{display:block;max-width:100%;height:auto;margin-top:4px;border-radius:4px;background:#fff}.opt>span{min-width:0}
+.typed{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.typed input{width:11em;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:1.02em;font-variant-numeric:tabular-nums;background:#fff}.typed input:focus{border-color:var(--navy)}.typed small{color:var(--muted);font-size:.85em}
+.typed.right input{border-color:var(--ok);background:#e3f4ea}.typed.wrong input{border-color:var(--bad);background:#fbe4e1}
+.sheet{max-width:min(900px,100%);max-height:100%;overflow:auto}.sheet img{width:100%;height:auto}
+@media(max-width:820px){.swap{display:inline-block}.divider{display:none}.panes[data-show=text] .qs,.panes[data-show=qs] .text{display:none}.pane,.pane.text{width:100%;padding:16px}.saved{min-width:0}.foot{flex-wrap:wrap}.nums{order:-1;flex-basis:100%}.bar{padding:8px 10px;gap:6px 8px}.bar .btn.small{padding:5px 9px;font-size:13px}.result{max-height:38vh;overflow-y:auto}.pane.text p.para{text-align:left}.panes.solo .qs{display:block}}
 @media(prefers-reduced-motion:no-preference){.pane{scroll-behavior:smooth}}
 </style>
 </head>
@@ -116,6 +130,57 @@ function store(key, value) {
 }
 function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 function many(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+/* ---------- math: $x^2$ inline, $$...$$ on its own line, \$ a dollar sign ---------- */
+var KATEX = "https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/";
+var katexLoad = null;
+function loadKatex() {
+  if (!katexLoad) {
+    katexLoad = new Promise(function (resolve) {
+      var css = h("link", { rel: "stylesheet", href: KATEX + "katex.min.css", integrity: "sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1", crossorigin: "anonymous" });
+      var js = h("script", { src: KATEX + "katex.min.js", integrity: "sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7", crossorigin: "anonymous" });
+      js.onload = resolve; js.onerror = resolve;
+      document.head.append(css, js);
+    });
+  }
+  return katexLoad;
+}
+function texPieces(text) {
+  var out = [], plain = "", i = 0;
+  function close(from, mark) {
+    for (var j = from; j < text.length; j++) {
+      if (text[j] === "\\") { j++; continue; }
+      if (text.startsWith(mark, j)) return j;
+    }
+    return -1;
+  }
+  while (i < text.length) {
+    if (text.startsWith("\\$", i)) { plain += "$"; i += 2; continue; }
+    if (text[i] === "$") {
+      var mark = text.startsWith("$$", i) ? "$$" : "$", end = close(i + mark.length, mark);
+      if (end > i + mark.length) {
+        if (plain) out.push(plain);
+        plain = "";
+        out.push({ tex: text.slice(i + mark.length, end), display: mark === "$$" });
+        i = end + mark.length;
+        continue;
+      }
+    }
+    plain += text[i]; i++;
+  }
+  if (plain) out.push(plain);
+  return out;
+}
+// Text as nodes: in a Math test with its formulas shown, else as it is.
+function rich(text) {
+  if (!S || !S.math) return [text];
+  return texPieces(text).map(function (p) {
+    if (typeof p === "string") return p;
+    var span = h("span", { class: p.display ? "tex block" : "tex" });
+    if (window.katex) window.katex.render(p.tex, span, { throwOnError: false, displayMode: p.display });
+    else span.textContent = p.tex;
+    return span;
+  });
+}
 function dayOf(iso) { return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); }
 
 /* ---------- API, with the site's sign-in cookies ---------- */
@@ -197,11 +262,17 @@ async function home() {
   }
   function card(x) {
     var pick = h("div", { class: "pick", hidden: true }), shown = false, practice = null;
+    var math = x.subject === "math";
     var buttons = x.modes.map(function (m) {
       var going = Object.keys(x.open).some(function (k) { return k.indexOf(m + "-") === 0; });
       if (m === "simulation") {
         return h("button", { class: "btn main", onclick: function (e) { begin(x, m, 0, e.currentTarget); } },
           MODE[m] + (x.open["simulation-0"] ? " (continue)" : ""));
+      }
+      // One section: practice is the whole test, with nothing to pick.
+      if (math || x.modules.length < 2) {
+        return h("button", { class: "btn", onclick: function (e) { begin(x, m, 0, e.currentTarget); } },
+          MODE[m] + (going ? " (continue)" : ""));
       }
       practice = h("button", { class: "btn", "aria-expanded": "false", onclick: function () {
         shown = !shown; pick.hidden = !shown; practice.setAttribute("aria-expanded", String(shown));
@@ -221,7 +292,7 @@ async function home() {
         })));
     }
     return h("div", { class: "row" },
-      h("div", {}, h("b", {}, x.title), h("p", {}, many(x.modules.length, "module") + " · " + many(x.question_count, "question") + " · " + x.minutes + " minutes")),
+      h("div", {}, h("b", {}, x.title), h("p", {}, (math ? "Math" : "Literacy · " + many(x.modules.length, "module")) + " · " + many(x.question_count, "question") + " · " + x.minutes + " minutes")),
       h("div", { class: "acts" }, buttons), practice ? pick : null);
   }
   var results = data.results.map(function (r) {
@@ -235,14 +306,16 @@ async function home() {
     data.exams.length ? h("section", { class: "list" }, h("h2", {}, "Tests"), data.exams.map(card))
       : h("p", { class: "empty" }, "No tests are open for you now. They open with the EST course."),
     results.length ? h("section", { class: "list" }, h("h2", {}, "Your results"), results) : null,
-    h("p", { class: "empty" }, "Practice tests by Ammar Academy, in the format of EST I Literacy. Scores out of 800 are estimates.")), "");
+    h("p", { class: "empty" }, "Practice tests by Ammar Academy, in the format of EST I Literacy and Math. Scores out of 800 are estimates.")), "");
 }
 
 async function begin(exam, mode, module, button) {
   var key = mode + "-" + module;
   if ((mode === "simulation" || exam.time_practice) && !exam.open[key]) {
     var minutes = module ? exam.modules.find(function (m) { return m.number === module; }).minutes : exam.minutes;
-    var text = mode === "simulation"
+    var text = mode === "simulation" && exam.subject === "math"
+      ? "You have " + minutes + " minutes, as on the exam day. A calculator is allowed. The clock keeps running if you close the page, and your answers are submitted when it ends."
+      : mode === "simulation"
       ? "You have " + minutes + " minutes for the three modules, as on the exam day. You can move between the modules at any time. The clock keeps running if you close the page, and your answers are submitted when it ends."
       : "You have " + minutes + " minutes. The clock keeps running if you close the page.";
     if (!(await dialog(mode === "simulation" ? "Start the real test?" : "Start the practice?", text, [{ label: "Not now", value: false }, { label: "Start", value: true, main: true }]))) return;
@@ -303,7 +376,8 @@ async function setup(data) {
     module: 0, passage: 0, active: null,
     seq: 0, dirty: false, saving: false, lastSave: 0, retry: 0,
     offset: new Date(data.server_now).getTime() - Date.now(), deadline: data.deadline ? new Date(data.deadline).getTime() : null,
-    base: data.answers, size: pref.size || 16, split: pref.split || 50, warned: {}
+    base: data.answers, size: pref.size || 16, split: pref.split || 50, warned: {},
+    math: data.content.subject === "math"
   };
   if (kept) { S.answers = kept.answers; S.flags = new Set(kept.flags || []); S.marks = kept.marks || []; S.dirty = true; }
   else store("est-" + S.id, null);
@@ -314,6 +388,10 @@ async function setup(data) {
   if (S.result) S.result.rows.forEach(function (r) { S.results[r.module + "-" + r.number] = r; });
   document.title = data.title + " | EST";
   render();
+  if (S.math && !window.katex) {
+    var s = S;
+    loadKatex().then(function () { if (S === s && window.katex) { passage(); questions(); } });
+  }
   if (!S.done) {
     S.clock = setInterval(tick, 500); tick();
     if (S.dirty) schedule(0);
@@ -405,7 +483,7 @@ async function submit(timeOver) {
     var where = S.content.modules.filter(function (m) {
       return left.some(function (x) { return x.module === m.number; });
     }).map(function (m) { return "Module " + m.number; }).join(", ");
-    var ok = await dialog("Submit your answers?", (left.length ? many(left.length, "question") + (left.length === 1 ? " has" : " have") + " no answer (" + where + "). " : "") + "You can’t change answers after submitting.", [{ label: "Keep working", value: false }, { label: "Submit", value: true, main: true }]);
+    var ok = await dialog("Submit your answers?", (left.length ? many(left.length, "question") + (left.length === 1 ? " has" : " have") + " no answer" + (S.content.modules.length > 1 ? " (" + where + ")" : "") + ". " : "") + "You can’t change answers after submitting.", [{ label: "Keep working", value: false }, { label: "Submit", value: true, main: true }]);
     if (!ok || S !== s) return;
   }
   s.submitting = true;
@@ -440,7 +518,7 @@ function allQuestions() {
 }
 function set(key, value) {
   if (S.done) return;
-  S.answers[key] = value;
+  if (value) S.answers[key] = value; else delete S.answers[key];
   changed(); numbers();
 }
 
@@ -454,7 +532,8 @@ function render() {
     h("span", { class: "title" }, d.title + (d.module ? " · Module " + d.module : "")),
     S.done ? null : h("span", { id: "saved", class: "saved", role: "status" }, S.dirty ? "Saving…" : "Saved"),
     S.deadline && !S.done ? h("span", { id: "timer", class: "timer", role: "timer", "aria-label": "Time left" }) : null,
-    h("button", { class: "btn small swap", id: "swap", onclick: swap }, "Passage"),
+    h("button", { class: "btn small swap", id: "swap", onclick: swap }, S.math ? "Figure" : "Passage"),
+    S.content.reference ? h("button", { class: "btn small", onclick: reference }, "Reference") : null,
     h("button", { class: "btn small", "aria-label": "Smaller text", onclick: function () { resize(-1); } }, "A−"),
     h("button", { class: "btn small", "aria-label": "Larger text", onclick: function () { resize(1); } }, "A+"),
     S.done ? null : h("button", { class: "btn small", id: "submit", onclick: function () { submit(false); } }, "Submit"));
@@ -463,14 +542,14 @@ function render() {
     res = h("div", { class: "result" },
       h("div", {}, h("span", { class: "big" }, d.score + " / " + d.total), h("small", {}, "correct answers")),
       h("div", {}, h("span", { class: "big" }, String(d.scaled)), h("small", {}, "score out of 800")),
-      S.result.modules.map(function (m) {
+      S.result.modules.length > 1 ? S.result.modules.map(function (m) {
         return h("div", {}, h("span", { class: "big" }, m.right + " / " + m.total), h("small", {}, "Module " + m.module));
-      }),
+      }) : null,
       S.result.skills.length ? h("div", { class: "skills" }, S.result.skills.map(function (s) { return h("span", {}, s.label + ": " + s.right + "/" + s.total); })) : null);
   }
   var tabs = S.content.modules.length > 1 ? h("div", { class: "tabs", role: "tablist", id: "tabs" }) : null;
   var panes = h("div", { class: "panes", "data-show": "qs", id: "panes" },
-    h("div", { class: "pane text", id: "text", tabindex: "0", "aria-label": "Passage" }), divider(),
+    h("div", { class: "pane text", id: "text", tabindex: "0", "aria-label": S.math ? "Figures" : "Passage" }), divider(),
     h("div", { class: "pane qs", id: "qs", tabindex: "0", "aria-label": "Questions" }));
   var foot = h("div", { class: "foot" }, h("div", { class: "nums", id: "nums" }),
     h("button", { class: "btn small", id: "prev", onclick: function () { step(-1); } }, "Previous"),
@@ -478,7 +557,7 @@ function render() {
   show(h("div", { class: "exam" }, bar, res, tabs, panes, foot, h("span", { id: "say", role: "alert", style: "position:absolute;clip-path:inset(50%)" })), "full");
   app.style.height = "100%";
   go(S.module, S.passage);
-  if (!S.done) {
+  if (!S.done && !S.math) {
     document.getElementById("text").addEventListener("mouseup", offerTool);
     document.getElementById("text").addEventListener("touchend", function () { setTimeout(offerTool, 10); });
   }
@@ -494,9 +573,23 @@ async function leave() {
 function swap() {
   var p = document.getElementById("panes"), next = p.dataset.show === "qs" ? "text" : "qs";
   p.dataset.show = next;
-  document.getElementById("swap").textContent = next === "qs" ? "Passage" : "Questions";
+  document.getElementById("swap").textContent = next === "qs" ? (S.math ? "Figure" : "Passage") : "Questions";
 }
 function showPane(name) { var p = document.getElementById("panes"); if (p.dataset.show !== name) swap(); }
+// The page of formulas students may open in a Math test.
+function reference() {
+  var before = document.activeElement;
+  var shade = h("div", { class: "shade" });
+  function close() { shade.remove(); if (before && before.focus) before.focus(); }
+  var box = h("div", { class: "box sheet", role: "dialog", "aria-modal": "true", "aria-label": "Reference sheet" },
+    h("div", { class: "acts" }, h("button", { class: "btn main", onclick: close }, "Close")),
+    h("img", { src: S.content.reference, alt: "Reference sheet: formulas for area, volume and special right triangles" }));
+  shade.addEventListener("click", function (e) { if (e.target === shade) close(); });
+  shade.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); if (e.key === "Escape") close(); } });
+  shade.append(box);
+  document.body.append(shade);
+  box.querySelector("button").focus();
+}
 function resize(by) {
   S.size = Math.min(24, Math.max(13, S.size + by));
   document.documentElement.style.setProperty("--size", S.size + "px");
@@ -592,7 +685,38 @@ function numbers() {
 // underlined text, without the [12] of the questions.
 function paraText(pieces) { return pieces.map(function (x) { return "q" in x ? x.underline : x.text; }).join(""); }
 
+// A Math group: its heading, picture, text and tables, then the pictures of
+// its questions. With none of these, the questions take the whole width.
+function group() {
+  var p = pas(), box = document.getElementById("text"), panes = document.getElementById("panes");
+  var nodes = [];
+  if (p.title) nodes.push(h("p", { class: "gtitle" }, rich(p.title)));
+  if (p.image) nodes.push(h("img", { class: "fig", src: p.image, alt: p.title || "The figure for these questions" }));
+  p.paragraphs.forEach(function (pieces) {
+    if (pieces.length === 1 && pieces[0].table) {
+      nodes.push(h("table", { class: "tbl" }, pieces[0].table.map(function (row) {
+        return h("tr", {}, row.map(function (cell) { return h("td", {}, rich(cell)); }));
+      })));
+      return;
+    }
+    nodes.push(h("p", { class: "line" }, pieces.map(function (x) { return "q" in x ? "[" + x.q + "] " + x.underline : rich(x.text); })));
+  });
+  p.questions.forEach(function (q) {
+    if (!q.image) return;
+    var key = keyOf(mod().number, q.number);
+    nodes.push(h("p", { class: "figq", id: "m" + key }, "Question " + q.number),
+      h("img", { class: "fig", src: q.image, alt: "The figure of question " + q.number }));
+  });
+  box.replaceChildren.apply(box, nodes);
+  var solo = !nodes.length;
+  panes.classList.toggle("solo", solo);
+  document.getElementById("swap").hidden = solo;
+  if (solo && panes.dataset.show !== "qs") swap();
+  if (S.active) activate(S.active, false);
+}
+
 function passage() {
+  if (S.math) return group();
   var m = mod(), p = pas(), box = document.getElementById("text");
   var nodes = [
     h("div", { class: "head" }, h("span", {}, "Passage " + (S.passage + 1) + ":"), h("span", { class: "mod" }, "Module", h("b", {}, String(m.number)))),
@@ -723,23 +847,34 @@ function question(m, q) {
     e.currentTarget.setAttribute("aria-pressed", String(S.flags.has(key)));
     changed(); numbers();
   } }, "Flag");
-  var opts = h("div", { class: "opts", role: "radiogroup", "aria-label": "Question " + q.number },
-    q.choices.map(function (c) {
-      var cls = "opt";
-      if (r && c.key === r.answer) cls += " right";
-      else if (r && c.key === r.response) cls += " wrong";
-      return h("label", { class: cls },
-        h("input", { type: "radio", name: key, value: c.key, checked: S.answers[key] === c.key, disabled: S.done, onchange: function () { set(key, c.key); } }),
-        h("b", {}, c.key + "."), h("span", {}, c.text));
-    }));
+  var opts;
+  if (q.kind === "typed") {
+    // Fill in: one box. What was typed is saved as it is and marked by value.
+    opts = h("div", { class: "typed" + (r ? (r.right ? " right" : " wrong") : "") },
+      h("input", { type: "text", inputmode: "decimal", maxlength: "20", autocomplete: "off", spellcheck: "false",
+        "aria-label": "Your answer to question " + q.number, value: S.answers[key] || "", disabled: S.done,
+        oninput: function (e) { set(key, e.target.value.trim()); } }),
+      S.done ? null : h("small", {}, "A number like 12, -3.5 or 3/4"));
+  } else {
+    opts = h("div", { class: "opts", role: "radiogroup", "aria-label": "Question " + q.number },
+      q.choices.map(function (c) {
+        var cls = "opt";
+        if (r && c.key === r.answer) cls += " right";
+        else if (r && c.key === r.response) cls += " wrong";
+        return h("label", { class: cls },
+          h("input", { type: "radio", name: key, value: c.key, checked: S.answers[key] === c.key, disabled: S.done, onchange: function () { set(key, c.key); } }),
+          h("b", {}, c.key + "."), h("span", {}, c.text ? rich(c.text) : null,
+            c.image ? h("img", { class: "cimg", src: c.image, alt: "Choice " + c.key }) : null));
+      }));
+  }
   var answer = null;
   if (r) {
     answer = h("div", { class: "key " + (r.right ? "ok" : "bad") },
       r.right ? "Correct." : (r.response ? "Your answer: " + r.response + ". " : "No answer. ") + (r.right ? "" : "The answer is " + r.answer + "."),
-      r.explanation ? h("span", { class: "why" }, r.explanation) : null);
+      r.explanation ? h("span", { class: "why" }, rich(r.explanation)) : null);
   }
   return h("div", { class: "q", id: "q" + key, onfocusin: function () { activate(q.number, true); }, onclick: function () { activate(q.number, true); } },
-    h("div", { class: "qp" }, h("span", { class: "n" }, q.number + "."), h("div", {}, h("p", {}, q.prompt), opts, answer), flag));
+    h("div", { class: "qp" }, h("span", { class: "n" }, q.number + "."), h("div", {}, h("p", { class: S.math ? "pre" : null }, rich(q.prompt)), opts, answer), flag));
 }
 
 /* ---------- routing ---------- */
