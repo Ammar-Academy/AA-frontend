@@ -55,6 +55,7 @@ h1,h2,h3,p{margin:0}a{color:var(--navy)}
 .pane.text p.para{font-family:var(--serif);font-size:1.06em;line-height:1.85;margin:0 0 1em;text-align:justify;hyphens:none}
 .mk{font:inherit;font-weight:700;border:0;background:none;padding:0 2px;border-radius:3px;color:var(--navy);cursor:pointer}.mk:hover{background:var(--soft)}
 .para u{text-decoration-thickness:1px;text-underline-offset:3px}
+.fig{display:block;max-width:100%;height:auto;margin:8px 0 14px;border:1px solid var(--line,#e5e7eb);border-radius:6px;background:#fff}
 .spot{background:var(--focus);box-shadow:0 0 0 2px var(--orange);border-radius:3px}
 mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
 /* questions */
@@ -75,7 +76,7 @@ mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
 .load{display:grid;place-items:center;height:100%;color:var(--muted)}
 /* math */
 .panes.solo .text,.panes.solo .divider{display:none}
-.fig{display:block;max-width:100%;height:auto;margin:.3em 0 1em;border-radius:6px;background:#fff}.qfig{max-height:55vh;width:auto;margin:.6em 0}
+.qfig{max-height:55vh;width:auto;margin:.6em 0}
 .gtitle{font-weight:600;margin-bottom:.8em}.pane.text p.line{font-family:var(--serif);font-size:1.06em;margin:0 0 .6em}
 .tbl{border-collapse:collapse;margin:0 0 1.1em;font-family:var(--serif)}.tbl td{border:1px solid var(--line);padding:5px 14px;text-align:center}.tbl tr:first-child td{font-weight:700;background:var(--soft)}
 .qp p.pre{white-space:pre-line}.tex.block{display:block;margin:.3em 0}.katex{font-size:1.08em}
@@ -742,6 +743,7 @@ function passage() {
     });
     nodes.push(el);
   });
+  if (p.image) nodes.push(h("img", { class: "fig", src: p.image, alt: "Figure for the passage" }));
   box.replaceChildren.apply(box, nodes.filter(Boolean));
   if (S.active) activate(S.active, false);
 }
