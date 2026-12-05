@@ -51,6 +51,7 @@ h1,h2,h3,p{margin:0}a{color:var(--navy)}
 .pane.text p.para{font-family:var(--serif);font-size:1.06em;line-height:1.85;margin:0 0 1em;text-align:justify;hyphens:none}
 .mk{font:inherit;font-weight:700;border:0;background:none;padding:0 2px;border-radius:3px;color:var(--navy);cursor:pointer}.mk:hover{background:var(--soft)}
 .para u{text-decoration-thickness:1px;text-underline-offset:3px}
+.fig{display:block;max-width:100%;height:auto;margin:8px 0 14px;border:1px solid var(--line,#e5e7eb);border-radius:6px;background:#fff}
 .spot{background:var(--focus);box-shadow:0 0 0 2px var(--orange);border-radius:3px}
 mark{background:var(--mark);color:inherit;cursor:pointer;border-radius:2px}
 /* questions */
@@ -623,6 +624,7 @@ function passage() {
     });
     nodes.push(el);
   });
+  if (p.image) nodes.push(h("img", { class: "fig", src: p.image, alt: "Figure for the passage" }));
   box.replaceChildren.apply(box, nodes.filter(Boolean));
   if (S.active) activate(S.active, false);
 }
@@ -739,7 +741,7 @@ function question(m, q) {
       r.explanation ? h("span", { class: "why" }, r.explanation) : null);
   }
   return h("div", { class: "q", id: "q" + key, onfocusin: function () { activate(q.number, true); }, onclick: function () { activate(q.number, true); } },
-    h("div", { class: "qp" }, h("span", { class: "n" }, q.number + "."), h("div", {}, h("p", {}, q.prompt), opts, answer), flag));
+    h("div", { class: "qp" }, h("span", { class: "n" }, q.number + "."), h("div", {}, h("p", {}, q.prompt), q.image ? h("img", { class: "fig", src: q.image, alt: "Figure for question " + q.number }) : null, opts, answer), flag));
 }
 
 /* ---------- routing ---------- */
