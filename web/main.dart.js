@@ -16953,52 +16953,52 @@ fN:function fN(a,b){this.a=a
 this.b=b},
 boV:function boV(){},
 boW:function boW(){},
-cgl(a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d=null,c=new A.bpm(),b=J.ae(a0),a=b.h(a0,"id")
-a=a==null?d:J.aN(a)
-if(a==null)a=""
-s=b.h(a0,"updated_at")
-s=s==null?d:J.aN(s)
-r=b.h(a0,"name")
-r=r==null?d:J.aN(r)
+cgl(a2){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=null,a=new A.bpm(),a0=J.ae(a2),a1=a0.h(a2,"id")
+a1=a1==null?b:J.aN(a1)
+if(a1==null)a1=""
+s=a0.h(a2,"updated_at")
+s=s==null?b:J.aN(s)
+r=a0.h(a2,"name")
+r=r==null?b:J.aN(r)
 if(r==null)r=""
-q=b.h(a0,"slug")
-q=q==null?d:J.aN(q)
+q=a0.h(a2,"slug")
+q=q==null?b:J.aN(q)
 if(q==null)q=""
-p=b.h(a0,"description")
-p=p==null?d:J.aN(p)
-o=c.$1(b.h(a0,"price_before"))
-c=c.$1(b.h(a0,"price_after"))
+p=a0.h(a2,"description")
+p=p==null?b:J.aN(p)
+o=a.$1(a0.h(a2,"price_before"))
+a=a.$1(a0.h(a2,"price_after"))
 n=t.kc
-m=n.a(b.h(a0,"suitable_grades"))
-m=m==null?d:J.bO(m,new A.bpg(),t.S).bH(0)
-l=n.a(b.h(a0,"courses"))
-l=l==null?d:J.bO(l,new A.bph(),t.RA).bH(0)
-k=A.cL(b.h(a0,"courses_count"))
-k=k==null?d:B.k.G(k)
-j=n.a(b.h(a0,"real_test_courses"))
-if(j!=null)J.bO(j,new A.bpi(),t.N).bH(0)
-j=n.a(b.h(a0,"feature_lines"))
-if(j!=null)J.bO(j,new A.bpj(),t.N).bH(0)
-j=A.cL(b.h(a0,"order"))
-j=j==null?d:B.k.G(j)
-if(j==null)j=0
-i=A.dE(b.h(a0,"is_active"))
-h=b.h(a0,"created_at")
-h=h==null?d:J.aN(h)
-g=b.h(a0,"program")
-g=g==null?d:J.aN(g)
-if(g==null)g="sat"
-f=A.dE(b.h(a0,"is_featured"))
-e=A.cL(b.h(a0,"zoom_discount"))
-e=e==null?d:B.k.G(e)
-if(e==null)e=0
-n=n.a(b.h(a0,"extra_stats"))
-n=n==null?d:J.bO(n,new A.bpk(),t.N).bH(0)
+m=n.a(a0.h(a2,"suitable_grades"))
+m=m==null?b:J.bO(m,new A.bpg(),t.S).bH(0)
+l=n.a(a0.h(a2,"courses"))
+l=l==null?b:J.bO(l,new A.bph(),t.RA).bH(0)
+k=A.cL(a0.h(a2,"courses_count"))
+k=k==null?b:B.k.G(k)
+j=n.a(a0.h(a2,"real_test_courses"))
+j=j==null?b:J.bO(j,new A.bpi(),t.N).bH(0)
+i=n.a(a0.h(a2,"feature_lines"))
+i=i==null?b:J.bO(i,new A.bpj(),t.N).bH(0)
+h=A.cL(a0.h(a2,"order"))
+h=h==null?b:B.k.G(h)
+if(h==null)h=0
+g=A.dE(a0.h(a2,"is_active"))
+f=a0.h(a2,"created_at")
+f=f==null?b:J.aN(f)
+e=a0.h(a2,"program")
+e=e==null?b:J.aN(e)
+if(e==null)e="sat"
+d=A.dE(a0.h(a2,"is_featured"))
+c=A.cL(a0.h(a2,"zoom_discount"))
+c=c==null?b:B.k.G(c)
+if(c==null)c=0
+n=n.a(a0.h(a2,"extra_stats"))
+n=n==null?b:J.bO(n,new A.bpk(),t.N).bH(0)
 if(n==null)n=B.bM
-b=t.nA.a(b.h(a0,"content_stats"))
-b=b==null?d:J.X2(b,new A.bpl(),t.N,t.S)
-if(b==null)b=B.cDl
-return new A.el(g,f===!0,e,n,b,a,s,r,q,p,o,c,m,l,k,j,i===!0,h)},
+a0=t.nA.a(a0.h(a2,"content_stats"))
+a0=a0==null?b:J.X2(a0,new A.bpl(),t.N,t.S)
+if(a0==null)a0=B.cDl
+return new A.el(e,d===!0,c,n,a0,a1,s,r,q,p,o,a,m,l,k,j,i,h,g===!0,f)},
 uZ:function uZ(a,b,c,d,e,f,g){var _=this
 _.a=a
 _.b=b
@@ -17007,7 +17007,7 @@ _.d=d
 _.e=e
 _.f=f
 _.r=g},
-el:function el(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){var _=this
+el:function el(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0){var _=this
 _.a=a
 _.b=b
 _.c=c
@@ -17023,9 +17023,11 @@ _.Q=l
 _.as=m
 _.at=n
 _.ax=o
-_.CW=p
-_.cx=q
-_.cy=r},
+_.ay=p
+_.ch=q
+_.CW=r
+_.cx=s
+_.cy=a0},
 bpm:function bpm(){},
 bpg:function bpg(){},
 bph:function bph(){},
@@ -17844,7 +17846,7 @@ return A.n(q.$0(),$async$afS)
 case 6:s=4
 break
 case 5:s=7
-return A.n(A.ayR(new A.cbs(o,A.d8w("73","educational_system@1.0.4+73")),new A.cbt(q)),$async$afS)
+return A.n(A.ayR(new A.cbs(o,A.d8w("74","educational_system@1.0.4+74")),new A.cbt(q)),$async$afS)
 case 7:case 4:return A.u(null,r)}})
 return A.v($async$afS,r)},
 afD(a){return A.d_x(a)},
@@ -50930,9 +50932,9 @@ for(;;)switch(s){case 0:n=a.a
 a.sa7p(n==null?null:n)
 if(a.fx==null){q=a.to.bnF(a.rx)
 a.fx=q}n=a.fr
-a.fr=n==null?"educational_system@1.0.4+73":n
+a.fr=n==null?"educational_system@1.0.4+74":n
 n=a.p2
-a.p2=n==null?"73":n
+a.p2=n==null?"74":n
 if(a.T)a.at.push(new A.ar8())
 n=a.at
 n.push(new A.atD())
@@ -102613,7 +102615,7 @@ A.el.prototype={
 ad(){var s,r=this,q=r.at
 if(q==null)q=null
 else{s=A.a4(q).i("Y<1,x<e,@>>")
-q=A.V(new A.Y(q,new A.bpn(),s),s.i("av.E"))}return A.N(["id",r.f,"updated_at",r.r,"name",r.w,"slug",r.x,"description",r.y,"price_before",r.z,"price_after",r.Q,"suitable_grades",r.as,"courses",q,"courses_count",r.ax,"order",r.CW,"is_active",r.cx,"created_at",r.cy],t.N,t.z)},
+q=A.V(new A.Y(q,new A.bpn(),s),s.i("av.E"))}return A.N(["id",r.f,"updated_at",r.r,"name",r.w,"slug",r.x,"description",r.y,"price_before",r.z,"price_after",r.Q,"suitable_grades",r.as,"courses",q,"courses_count",r.ax,"order",r.CW,"is_active",r.cx,"created_at",r.cy,"program",r.a,"is_featured",r.b,"zoom_discount",r.c,"extra_stats",r.d,"content_stats",r.e,"real_test_courses",r.ay,"feature_lines",r.ch],t.N,t.z)},
 gbd(a){return this.f},
 gaB(a){return this.w}}
 A.bpm.prototype={
@@ -102744,10 +102746,10 @@ Ip(){var s=0,r=A.w(t.eJ),q,p=this,o,n,m,l,k,j
 var $async$Ip=A.r(function(a,b){if(a===1)return A.t(b,r)
 for(;;)switch(s){case 0:m=A.bt(p).aM(0,$.tY().$1(B.jj),t.KZ)
 s=3
-return A.n(m.r3("packages_data"),$async$Ip)
+return A.n(m.r3("packages_data_v2"),$async$Ip)
 case 3:l=b
 s=4
-return A.n(m.ja("packages_timestamp"),$async$Ip)
+return A.n(m.ja("packages_timestamp_v2"),$async$Ip)
 case 4:k=b
 j=null
 if(l!=null)try{o=t._.a(J.F(l,"packages"))
@@ -102793,12 +102795,12 @@ case 3:j=b.cE(0,new A.bpt(),new A.bpu())
 i=p.amh(j)
 s=i!=null?4:5
 break
-case 4:k=l.pW("packages_data",A.N(["packages",J.bO(j,new A.bpv(),t.P).bH(0)],t.N,k))
+case 4:k=l.pW("packages_data_v2",A.N(["packages",J.bO(j,new A.bpv(),t.P).bH(0)],t.N,k))
 o=t.y
 n=t.wF
 s=6
 return A.n(n.b(k)?k:A.cb(k,o),$async$Aa)
-case 6:k=l.tt("packages_timestamp",i)
+case 6:k=l.tt("packages_timestamp_v2",i)
 s=7
 return A.n(n.b(k)?k:A.cb(k,o),$async$Aa)
 case 7:case 5:q=j
