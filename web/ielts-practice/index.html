@@ -245,7 +245,7 @@ async function home() {
   show(h("div", { class: "home" },
     h("header", {}, h("h1", {}, "IELTS tests"), h("a", { href: "/real-tests" }, "Back to Real Tests")),
     lists.length ? lists : h("p", { class: "empty" }, "No tests are open for you now. They open with the IELTS course."),
-    h("div", { class: "row" }, h("div", {}, h("b", {}, "Free placement test"), h("p", {}, "Not sure of your level? Take the four parts, and our team sends you a report with the course we advise.")),
+    h("div", { class: "row" }, h("div", {}, h("b", {}, "Free placement test"), h("p", {}, "Not sure of your level? Take one part of each skill, and our team sends you a report with the course we advise.")),
       h("div", { class: "acts" }, h("a", { class: "btn", href: "#/placement" }, "Open"))),
     results.length ? h("section", { class: "list" }, h("h2", {}, "Your results"), results) : null,
     h("p", { class: "empty" }, "Practice tests by Ammar Academy. Not affiliated with IELTS. Bands are estimates.")), "");
@@ -278,7 +278,7 @@ async function placementHome() {
   catch (e) {
     if (e.status === 401) {
       show(placementPage([
-        h("p", {}, "Find your English level with the same four parts as the IELTS exam. It’s free for everyone with an Ammar Academy account."),
+        h("p", {}, "Find your English level with one part of each IELTS skill: Listening, Reading, Writing and Speaking. It’s free for everyone with an Ammar Academy account."),
         h("p", { class: "acts" }, h("a", { class: "btn main", href: "/login" }, "Sign in"), " ", h("a", { class: "btn", href: "/register" }, "Create an account"))]), "");
     } else {
       show(placementPage([h("p", {}, "The placement test didn’t load. Check your connection."),
@@ -314,7 +314,7 @@ async function placementHome() {
   } else {
     var exam = data.exams[0];
     var intro = [
-      h("p", {}, "The same four parts as the IELTS exam, timed as on the exam day: " + hours(totalMinutes(exam.skills)) + " in all. You can take the parts on different days."),
+      h("p", {}, "One part of each IELTS skill: Listening Part 1, Reading Passage 1, Writing Task 2 and Speaking Part 2, timed as on the exam day: about " + hours(totalMinutes(exam.skills)) + " in all. You can take the parts on different days."),
       h("p", {}, "You don’t get a score at the end. Our teachers mark your test, and our team sends you a report with your level and the course we advise."),
       h("div", { class: "skills" }, exam.skills.map(function (k) {
         return h("div", { class: "skill" }, h("b", {}, SKILL[k.skill]), h("span", {}, about(k)));
@@ -337,7 +337,7 @@ async function placementHome() {
 }
 
 async function startPlacement(exam, data, button) {
-  var ok = await dialog("Start the placement test?", "This uses one of your " + data.tries_left + " tr" + (data.tries_left === 1 ? "y" : "ies") + ". Then you take the four parts, each one when you are ready.", [{ label: "Not now", value: false }, { label: "Start", value: true, main: true }]);
+  var ok = await dialog("Start the placement test?", "This uses one of your " + data.tries_left + " tr" + (data.tries_left === 1 ? "y" : "ies") + ". Then you take the four skills, each one when you are ready.", [{ label: "Not now", value: false }, { label: "Start", value: true, main: true }]);
   if (!ok) return;
   button.disabled = true;
   try { await api("POST", "placement/start/", { exam_id: exam.id }); }
@@ -689,7 +689,7 @@ function startRecording() {
   var label = h("b", {}), bar = h("progress", { max: String(total), "aria-label": "Recordings played" }), note = h("span", { class: "time", role: "status" });
   document.getElementById("player").replaceChildren(label, bar, note, volume(audio));
   function paint() {
-    label.textContent = index < parts.length ? "Part " + (index + 1) + " of " + parts.length : "Check your answers";
+    label.textContent = index < parts.length ? (parts.length > 1 ? "Part " + (index + 1) + " of " + parts.length : "Part " + (parts[index].position || 1)) : "Check your answers";
     bar.value = Math.min(total, s.heard);
   }
   function finish() {
@@ -810,7 +810,8 @@ async function leave() {
   location.hash = S.data.placement ? "/placement" : "";
 }
 function textName() { return S.listening ? "Transcript" : S.skill === "writing" ? "Task" : "Passage"; }
-function partName(i) { return (S.skill === "reading" ? "Passage " : S.skill === "writing" ? "Task " : "Part ") + (i + 1); }
+// The placement test has one part of each skill and says which one it is, as "Task 2".
+function partName(i) { var p = S.content.parts[i]; return (S.skill === "reading" ? "Passage " : S.skill === "writing" ? "Task " : "Part ") + (p && p.position || i + 1); }
 function reached() {
   var i = S.content.parts.findIndex(function (p) { return p.tasks.some(function (t) { return !taskDone(t); }); });
   return i < 0 ? S.content.parts.length - 1 : i;
