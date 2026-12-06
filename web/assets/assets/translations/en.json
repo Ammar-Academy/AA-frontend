@@ -140,7 +140,9 @@
       },
       "teacher": "Teacher",
       "insights": "Insights",
-      "groups": "Groups Settings"
+      "groups": "Groups Settings",
+      "my_students": "My Students",
+      "my_groups": "My Groups"
     },
     "hero": {
       "title": "Smart Preparation Leads to Smart Scores",
@@ -630,5 +632,37 @@
     "state_not_ready": "Coming soon",
     "state_locked": "Opens after the day before",
     "watch_explanation": "Watch the explanation"
+  },
+  "teacher_students": {
+    "title": "My Students",
+    "subtitle": "Students in your courses and groups",
+    "search_hint": "Search by name or email",
+    "all_courses": "All courses",
+    "all_groups": "All groups",
+    "all_my_courses": "All my courses",
+    "empty": "No students yet. An admin assigns students to you.",
+    "no_results": "No students match these filters.",
+    "load_error": "Could not load your students.",
+    "student_error": "Could not load this student.",
+    "column_student": "Student",
+    "column_courses": "Courses",
+    "column_xp": "XP",
+    "column_assignments": "Assignments",
+    "column_last_active": "Last active",
+    "never": "Never",
+    "no_courses": "No courses",
+    "assignments_done": "{submitted}/{sent} done",
+    "assignments_on_time": "{count} on time",
+    "assignments_none": "None sent",
+    "xp_value": "{xp} XP",
+    "total": "{count} students",
+    "page_of": "Page {current} of {last}",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back to my students",
+    "overall": "Overall",
+    "export_title": "Export report",
+    "export_done": "Report exported",
+    "export_failed": "Could not export the report"
   }
 }
