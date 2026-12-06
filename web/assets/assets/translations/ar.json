@@ -141,7 +141,9 @@
       },
       "teacher": "مدرب",
       "insights": "إحصائيات",
-      "groups": "إعدادات المجموعات"
+      "groups": "إعدادات المجموعات",
+      "my_students": "طلابي",
+      "my_groups": "مجموعاتي"
     },
     "hero": {
       "title": "التحضير الذكي يؤدي إلى نتائج ممتازة",
@@ -631,5 +633,37 @@
     "state_not_ready": "قريبًا",
     "state_locked": "يتفتح بعد اليوم اللي قبله",
     "watch_explanation": "شاهد شرح الواجب"
+  },
+  "teacher_students": {
+    "title": "طلابي",
+    "subtitle": "الطلاب في كورساتك ومجموعاتك",
+    "search_hint": "ابحث بالاسم أو البريد الإلكتروني",
+    "all_courses": "كل الكورسات",
+    "all_groups": "كل المجموعات",
+    "all_my_courses": "كل كورساتي",
+    "empty": "لا يوجد طلاب بعد. سيضيف المشرف الطلاب إليك.",
+    "no_results": "لا يوجد طلاب يطابقون هذه الاختيارات.",
+    "load_error": "تعذر تحميل طلابك.",
+    "student_error": "تعذر تحميل بيانات هذا الطالب.",
+    "column_student": "الطالب",
+    "column_courses": "الكورسات",
+    "column_xp": "نقاط الخبرة",
+    "column_assignments": "الواجبات",
+    "column_last_active": "آخر نشاط",
+    "never": "لم يدخل بعد",
+    "no_courses": "لا توجد كورسات",
+    "assignments_done": "{submitted}/{sent} تم تسليمها",
+    "assignments_on_time": "{count} في الموعد",
+    "assignments_none": "لم يُرسل أي واجب",
+    "xp_value": "{xp} نقطة",
+    "total": "{count} طالب",
+    "page_of": "صفحة {current} من {last}",
+    "previous": "السابق",
+    "next": "التالي",
+    "back": "العودة إلى طلابي",
+    "overall": "الأداء العام",
+    "export_title": "تصدير التقرير",
+    "export_done": "تم تصدير التقرير",
+    "export_failed": "تعذر تصدير التقرير"
   }
 }
