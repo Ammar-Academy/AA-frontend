@@ -145,6 +145,7 @@
       "my_groups": "My Groups",
       "teacher_reports": "Reports",
       "teacher_homework": "Homework",
+      "teacher_to_mark": "To mark",
       "my_reports": "My Reports"
     },
     "hero": {
@@ -777,5 +778,24 @@
     "attempt_title": "{name} · Attempt {n}",
     "attempt_error": "Couldn't load this attempt.",
     "back_results": "Back to results"
+  },
+  "teacher_workbench": {
+    "title": "To mark",
+    "subtitle": "IELTS Writing and Speaking answers waiting for your mark, oldest first.",
+    "sign_in_note": "These open in the dashboard in a new tab. The first time, sign in there with the same email and password.",
+    "open_all": "Open all marking",
+    "placement_tests": "Placement tests",
+    "empty": "Nothing to mark.",
+    "load_error": "Couldn't load what's waiting for marking.",
+    "writing": "Writing",
+    "speaking": "Speaking",
+    "placement": "Placement test",
+    "submitted": "Submitted {date}",
+    "mark": "Mark",
+    "showing": "Showing {shown} of {total}",
+    "refresh": "Refresh",
+    "build_own": "Build my own homework",
+    "my_dashboard": "My homework in the dashboard",
+    "open_failed": "Couldn't open the link."
   }
 }
