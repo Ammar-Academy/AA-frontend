@@ -614,7 +614,21 @@
     "worth_points": "الدرجة: {points}",
     "feedback": "ملاحظة المعلم",
     "corrected_by_teacher": "صحّحه معلمك",
-    "teacher_note": "ملاحظة معلمك"
+    "teacher_note": "ملاحظة معلمك",
+    "written_hint": "اكتب إجابتك هنا",
+    "voice_record": "سجّل إجابتك",
+    "voice_stop": "إيقاف وإرسال",
+    "voice_again": "سجّل مرة أخرى",
+    "voice_delete": "حذف",
+    "voice_upload": "ارفع ملفًا صوتيًا",
+    "voice_sending": "جارٍ إرسال تسجيلك…",
+    "voice_limit": "حتى {minutes} دقيقة. يمكنك الاستماع والتسجيل مرة أخرى قبل التسليم.",
+    "voice_no_mic": "التسجيل غير متاح هنا. ارفع ملفًا صوتيًا بدلًا من ذلك.",
+    "voice_mic_denied": "اسمح باستخدام الميكروفون في المتصفح ثم حاول مرة أخرى.",
+    "voice_failed": "لم يتم إرسال تسجيلك. حاول مرة أخرى.",
+    "waiting_teacher": "في انتظار تصحيح معلمك",
+    "waiting_count": "{count} من إجاباتك في انتظار تصحيح معلمك. قد ترتفع درجتك بعد التصحيح.",
+    "your_recording": "تسجيلك"
   },
   "assignment_progress": {
     "title": "الواجبات",
@@ -778,7 +792,11 @@
     "xp_note": "التصحيح يغيّر الدرجة ولا يغيّر الـ XP. سيصل للطالب إشعار واحد.",
     "attempt_title": "{name} · المحاولة {n}",
     "attempt_error": "تعذّر تحميل هذه المحاولة.",
-    "back_results": "العودة إلى النتائج"
+    "back_results": "العودة إلى النتائج",
+    "to_mark": "بحاجة إلى تصحيح",
+    "not_marked": "لم يُصحَّح",
+    "student_recording": "تسجيل الطالب",
+    "waiting_count": "{count} بحاجة إلى تصحيح"
   },
   "teacher_workbench": {
     "title": "للتصحيح",
