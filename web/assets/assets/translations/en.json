@@ -519,7 +519,9 @@
     "completed_on": "Completed on {date}",
     "total_questions": "Total Questions",
     "content_unavailable_title": "Content not available",
-    "content_unavailable_description": "This test isn't ready yet. Please try again later or contact support."
+    "content_unavailable_description": "This test isn't ready yet. Please try again later or contact support.",
+    "written_instructions": "Write your answer in the box. Your teacher reads it and marks it; until then it counts as not correct.",
+    "voice_instructions": "Record your answer (or upload a sound file). It is sent right away. Your teacher listens and marks it; until then it counts as not correct."
   },
   "question": {
     "answer_required": "Please answer the question before continuing.",
