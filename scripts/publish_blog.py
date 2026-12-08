@@ -3,7 +3,9 @@
 
 Reads https://ammar-academy.com/api/blog/export/ and updates, inside web/:
   - blog/index.html and blog/<slug>/index.html for every published article
-    (an article that is no longer published loses its page),
+    (an article that is no longer published or was removed loses its page),
+  - blog/page/<n>/index.html, the further list pages when there are many
+    articles (pages no longer needed are removed),
   - the /blog/ entries of sitemap.xml,
   - the "## Blog (Arabic)" list in llms.txt (rebuilt from the dashboard each run).
 
@@ -26,7 +28,8 @@ from pathlib import Path
 API = os.environ.get("BLOG_EXPORT_URL", "https://ammar-academy.com/api/blog/export/")
 SITE = "https://ammar-academy.com"
 WEB = Path(__file__).resolve().parent.parent / "web"
-FILE_RE = re.compile(r"^blog/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)?index\.html$")
+FILE_RE = re.compile(r"^blog/(?:[a-z0-9]+(?:-[a-z0-9]+)*/|page/[2-9][0-9]*/|page/1[0-9]+/)?index\.html$")
+PAGES = "page"  # blog/page/<n>/: list pages, never an article
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -56,7 +59,7 @@ def check(data: dict) -> None:
     if not posts:
         fail("The dashboard has no published article; leaving the blog as it is.")
     for post in posts:
-        if not SLUG_RE.match(post.get("slug", "")):
+        if not SLUG_RE.match(post.get("slug", "")) or post.get("slug") == PAGES:
             fail(f"Bad slug: {post.get('slug')!r}")
         if f"blog/{post['slug']}/index.html" not in files:
             fail(f"No page for {post['slug']}")
@@ -76,7 +79,19 @@ def write_pages(data: dict) -> list[str]:
             path.write_text(html, encoding="utf-8")
             changes.append(f"wrote web/{name}")
     published = {p["slug"] for p in data["posts"]}
+    pages_dir = WEB / "blog" / PAGES
+    if pages_dir.is_dir():
+        for folder in sorted(pages_dir.iterdir()):
+            name = f"blog/{PAGES}/{folder.name}/index.html"
+            if folder.is_dir() and name not in data["files"]:
+                if [f.name for f in folder.iterdir()] == ["index.html"]:
+                    shutil.rmtree(folder)
+                    changes.append(f"removed web/{name} (not needed any more)")
+        if not any(pages_dir.iterdir()):
+            pages_dir.rmdir()
     for folder in sorted((WEB / "blog").iterdir()):
+        if folder.name == PAGES:
+            continue
         if folder.is_dir() and SLUG_RE.match(folder.name) and folder.name not in published:
             if [f.name for f in folder.iterdir()] == ["index.html"]:
                 shutil.rmtree(folder)
@@ -84,12 +99,14 @@ def write_pages(data: dict) -> list[str]:
     return changes
 
 
-def update_sitemap(posts: list[dict]) -> list[str]:
+def update_sitemap(posts: list[dict], page_files: list[str]) -> list[str]:
     path = WEB / "sitemap.xml"
     text = path.read_text(encoding="utf-8")
     block = re.compile(r"  <url>\n    <loc>" + re.escape(SITE) + r"/blog/[^<]*</loc>\n(?:    <[^\n]*\n)*?  </url>\n")
     kept = block.sub("", text)
-    entries = [(f"{SITE}/blog/", max(p["updated_on"] for p in posts))]
+    latest = max(p["updated_on"] for p in posts)
+    entries = [(f"{SITE}/blog/", latest)]
+    entries += [(f"{SITE}/{name[: -len('index.html')]}", latest) for name in sorted(page_files)]
     entries += [(p["url"], p["updated_on"]) for p in posts]
     new = "".join(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{day}</lastmod>\n  </url>\n" for loc, day in entries)
     updated = kept.replace("</urlset>", new + "</urlset>")
@@ -129,7 +146,8 @@ def main() -> None:
     check(data)
     # Keep the API order (published_on, then created_at); sorted() is stable.
     posts = sorted(data["posts"], key=lambda p: p["published_on"])
-    changes = write_pages(data) + update_sitemap(posts) + update_llms(posts)
+    page_files = [n for n in data["files"] if n.startswith(f"blog/{PAGES}/")]
+    changes = write_pages(data) + update_sitemap(posts, page_files) + update_llms(posts)
     print("\n".join(changes) if changes else "The blog is up to date.")
 
 
