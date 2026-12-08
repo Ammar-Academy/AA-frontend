@@ -631,7 +631,14 @@
     "waiting_teacher": "في انتظار تصحيح معلمك",
     "waiting_count": "{count} من إجاباتك في انتظار تصحيح معلمك. قد ترتفع درجتك بعد التصحيح.",
     "your_recording": "تسجيلك",
-    "attempt_closed": "انتهى الاختبار. تم تسليم إجاباتك."
+    "attempt_closed": "انتهى الاختبار. تم تسليم إجاباتك.",
+    "linked_real_test": "اختبار Real Test",
+    "linked_ielts": "اختبار IELTS: {skills}",
+    "linked_mode_simulation": "وضع Simulation (بتايمر زي الامتحان)",
+    "linked_mode_practice": "وضع Practice",
+    "linked_note": "افتح الاختبار وحلّه من هناك. أول محاولة بعد ما يوصلك الواجب هي اللي بتتحسب.",
+    "open_test": "افتح الاختبار",
+    "test_result": "النتيجة: {result}"
   },
   "assignment_progress": {
     "title": "الواجبات",
@@ -804,7 +811,25 @@
     "to_mark": "بحاجة إلى تصحيح",
     "not_marked": "لم يُصحَّح",
     "student_recording": "تسجيل الطالب",
-    "waiting_count": "{count} بحاجة إلى تصحيح"
+    "waiting_count": "{count} بحاجة إلى تصحيح",
+    "send_test": "إرسال كويز أو اختبار",
+    "send_test_title": "إرسال كويز أو اختبار كواجب",
+    "tab_quizzes": "الكويزات",
+    "tab_real_tests": "Real Tests",
+    "tab_ielts": "اختبارات IELTS",
+    "test_search": "ابحث بالاسم",
+    "no_tests": "لا يوجد ما يمكن إرساله هنا بعد.",
+    "choose_students": "اختر الطلاب",
+    "with_timer": "بتايمر",
+    "minutes": "الدقائق",
+    "minutes_invalid": "اكتب عدد الدقائق، من 1 إلى 600.",
+    "skills": "المهارات",
+    "skills_required": "اختر مهارة واحدة على الأقل.",
+    "mode_practice": "Practice (بدون تايمر)",
+    "mode_simulation": "Simulation (بتايمر زي الامتحان)",
+    "real_test_note": "الطالب يحل الاختبار من صفحة Real Tests بالتايمر بتاعه، والدرجة بتظهر هنا.",
+    "kind_real_test": "Real Test، بيتحل من صفحته",
+    "kind_ielts": "اختبار IELTS، بيتحل من صفحة اختبارات IELTS"
   },
   "teacher_workbench": {
     "title": "للتصحيح",

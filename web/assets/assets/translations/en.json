@@ -630,7 +630,14 @@
     "waiting_teacher": "Waiting for your teacher",
     "waiting_count": "{count} of your answers wait for your teacher. Your score may go up after marking.",
     "your_recording": "Your recording",
-    "attempt_closed": "Your quiz has ended. Your answers were submitted."
+    "attempt_closed": "Your quiz has ended. Your answers were submitted.",
+    "linked_real_test": "A Real Test",
+    "linked_ielts": "IELTS test: {skills}",
+    "linked_mode_simulation": "Simulation mode (timed, like the exam)",
+    "linked_mode_practice": "Practice mode",
+    "linked_note": "Open the test and take it there. Your first attempt after receiving this homework counts.",
+    "open_test": "Open the test",
+    "test_result": "Result: {result}"
   },
   "assignment_progress": {
     "title": "Assignments",
@@ -803,7 +810,25 @@
     "to_mark": "To mark",
     "not_marked": "Not marked",
     "student_recording": "Student's recording",
-    "waiting_count": "{count} to mark"
+    "waiting_count": "{count} to mark",
+    "send_test": "Send a quiz or test",
+    "send_test_title": "Send a quiz or test as homework",
+    "tab_quizzes": "Quizzes",
+    "tab_real_tests": "Real Tests",
+    "tab_ielts": "IELTS tests",
+    "test_search": "Search by title",
+    "no_tests": "Nothing to send here yet.",
+    "choose_students": "Choose students",
+    "with_timer": "With a timer",
+    "minutes": "Minutes",
+    "minutes_invalid": "Enter the minutes, from 1 to 600.",
+    "skills": "Skills",
+    "skills_required": "Choose at least one skill.",
+    "mode_practice": "Practice (no timer)",
+    "mode_simulation": "Simulation (timed, like the exam)",
+    "real_test_note": "Students take it on the Real Tests page, with its own timer. Their score comes back here.",
+    "kind_real_test": "Real Test, taken on its own page",
+    "kind_ielts": "IELTS test, taken on the IELTS tests page"
   },
   "teacher_workbench": {
     "title": "To mark",
