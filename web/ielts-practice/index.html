@@ -312,12 +312,17 @@ async function placementHome() {
   if (finished) {
     kids.push(guestMode() ? h("section", { class: "thanks", role: "status" },
       h("h2", {}, "Thank you, we have received your answers"),
-      h("p", {}, "Our team will contact you soon with your result: your level in each part and the course we advise.")) :
+      h("p", {}, "Your Listening and Reading results are below. Our teachers mark your Writing and Speaking, then our team contacts you with your full report and the course we advise.")) :
       h("section", { class: "thanks", role: "status" },
       h("h2", {}, "Thank you, you finished the placement test"),
       h("p", {}, "Our teachers mark your Writing and Speaking. Then our team contacts you with your report: your level in each part and the course we advise.")));
   } else if (done) {
     kids.push(h("p", { class: "thanks", role: "status" }, SKILL[done] + " is submitted. Thank you."));
+  }
+  // A guest from a sales link sees their Listening and Reading results and mistakes.
+  if (guestMode()) {
+    var mine = data.sitting ? data.sitting.results : finished ? data.history[0].results : null;
+    if (mine && mine.length) kids.push(guestResults(mine));
   }
   if (data.sitting) {
     var s = data.sitting, left = s.skills.filter(function (k) { return k.state !== "submitted"; }).length;
@@ -341,7 +346,7 @@ async function placementHome() {
     var intro = [
       h("p", {}, "One part of each IELTS skill: Listening Part 1, Reading Passage 1, Writing Task 2 and Speaking Part 2, timed as on the exam day: about " + hours(totalMinutes(exam.skills)) + " in all. You can take the parts on different days."),
       h("p", {}, guestMode()
-        ? "You don’t get a score at the end. Our teachers mark your test, and our team contacts you with your level and the course we advise."
+        ? "After Listening and Reading you see your band and your mistakes. Our teachers mark Writing and Speaking, and our team contacts you with your full report and the course we advise."
         : "You don’t get a score at the end. Our teachers mark your test, and our team sends you a report with your level and the course we advise."),
       h("div", { class: "skills" }, exam.skills.map(function (k) {
         return h("div", { class: "skill" }, h("b", {}, SKILL[k.skill]), h("span", {}, about(k)));
@@ -419,6 +424,18 @@ async function guestHome(token) {
     h("section", { class: "list" },
       h("p", {}, "Find your English level with the same four parts as the IELTS exam. It’s free, and you don’t need an account."),
       form)]), "");
+}
+
+function guestResults(rows) {
+  return h("section", { class: "list" },
+    h("h2", {}, "Your results"),
+    rows.map(function (r) {
+      return h("div", { class: "row" },
+        h("div", {}, h("b", {}, SKILL[r.skill] + (r.band ? ": band " + r.band : "")),
+          h("p", {}, r.total ? r.score + " of " + r.total + " right" : "")),
+        h("div", { class: "acts" }, h("a", { class: "btn", href: "#/attempt/" + r.attempt_id }, "See your mistakes")));
+    }),
+    h("p", { class: "empty" }, "Writing and Speaking: our teachers mark them, and they come in your report."));
 }
 
 async function startPlacement(exam, data, button) {
@@ -539,7 +556,8 @@ async function openAttempt(id) {
 }
 
 async function setup(data) {
-  if (data.placement && data.submitted_at) {
+  // A guest's Listening and Reading show their answers and mistakes, as any test.
+  if (data.placement && data.submitted_at && !(guestMode() && data.result)) {
     store("ielts-" + data.id, null); store("ielts-check-" + data.id, null);
     justDone = data.skill;
     if (location.hash === "#/placement") placementHome(); else location.hash = "/placement";
