@@ -56,11 +56,6 @@ input:focus{outline:none;border-color:var(--orange)}
 .opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-weight:800;font-size:14px}
 .opt.on{border-color:var(--navy);background:#F1F1F8}
 .opt.on .l{background:var(--navy);border-color:var(--navy);color:#fff}
-.opt.right{border-color:var(--green);background:#EAF6EF}
-.opt.right .l{background:var(--green);border-color:var(--green);color:#fff}
-.opt.wrong{border-color:var(--red);background:#FCEDEC}
-.opt.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
-.opt[disabled]{cursor:default}
 /* the question map */
 .map{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;direction:ltr;margin-top:18px}
 .map button{font:inherit;font-weight:700;font-size:14px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
@@ -75,9 +70,6 @@ input:focus{outline:none;border-color:var(--orange)}
 .score .big{font-size:56px;font-weight:900;color:var(--navy);line-height:1.1;direction:ltr}
 .score .big small{font-size:22px;color:var(--muted);font-weight:700}
 .level{display:inline-block;background:var(--orange);color:var(--navy);font-weight:800;border-radius:20px;padding:4px 18px;margin-top:8px}
-.why{direction:ltr;text-align:left;background:var(--cream);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15px}
-.review{margin-top:22px}
-.review .card{margin-top:14px}
 .load{text-align:center;padding:60px 0;color:var(--muted)}
 @media (max-width:560px){.card{padding:18px}.map{grid-template-columns:repeat(5,1fr)}h1{font-size:21px}.passage{font-size:16px}}
 </style>
@@ -252,31 +244,25 @@ function save() {
     });
 }
 
-function optionList(q, chosen, answer) {
+function optionList(q, chosen) {
   return q.options.map(function (text, i) {
     var letter = "ABCD"[i];
-    var cls = "opt";
-    if (answer) {
-      if (letter === answer) cls += " right";
-      else if (letter === chosen) cls += " wrong";
-    } else if (letter === chosen) cls += " on";
     return h("button", {
-      class: cls, type: "button", disabled: !!answer,
-      "aria-pressed": !answer && letter === chosen ? "true" : undefined,
-      onclick: answer ? undefined : function () { choose(q.number, letter); }
+      class: letter === chosen ? "opt on" : "opt", type: "button",
+      "aria-pressed": letter === chosen ? "true" : "false",
+      onclick: function () { choose(q.number, letter); }
     }, h("span", { class: "l" }, letter), h("span", null, text));
   });
 }
 
-function questionCard(q, chosen, answer, extra) {
+function questionCard(q, chosen) {
   return h("div", { class: "card q" },
     h("div", { class: "qhead" },
       h("span", { class: "qnum" }, "Question " + q.number),
       h("span", { class: "skill" }, q.skill)),
     q.text ? h("div", { class: "passage" }, q.text) : null,
     h("p", { class: "stem" }, q.question),
-    optionList(q, chosen, answer),
-    extra);
+    optionList(q, chosen));
 }
 
 function question() {
@@ -338,13 +324,6 @@ function submit(timeUp) {
 /* ---------- 3. the result ---------- */
 function result(data) {
   timerEl.hidden = true;
-  var review = (data.review || []).map(function (q) {
-    var ok = q.chosen === q.answer;
-    return questionCard(q, q.chosen, q.answer,
-      h("div", { class: "why" },
-        h("strong", null, (ok ? "✓ Correct. " : q.chosen ? "✗ Your answer: " + q.chosen + ". " : "— Not answered. ") + "Answer: " + q.answer + ". "),
-        q.why));
-  });
   show(
     h("div", { class: "card score" },
       h("p", { class: "muted" }, "نتيجة " + data.name),
@@ -352,8 +331,7 @@ function result(data) {
       h("span", { class: "level" }, data.level),
       h("p", { style: "margin-top:12px" }, "جاوبت صح على " + data.correct + " من " + data.total + " سؤال."),
       h("p", { class: "muted" }, "مسؤول المبيعات وصله الريبورت، وهيكلّمك بالكورس المناسب لمستواك."),
-      h("p", { class: "muted", style: "font-size:13px" }, "الدرجة دي تقدير من اختبار قصير (20 سؤال)، مش درجة SAT رسمية.")),
-    review.length ? h("div", { class: "review" }, h("h2", null, "راجع إجاباتك"), review) : null);
+      h("p", { class: "muted", style: "font-size:13px" }, "الدرجة دي تقدير من اختبار قصير (20 سؤال)، مش درجة SAT رسمية.")));
 }
 
 window.addEventListener("pagehide", function () {
