@@ -31,6 +31,7 @@ h1,h2,h3,p{margin:0}a{color:var(--navy)}
 .pick{flex-basis:100%;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}.pick p{color:var(--muted);font-size:14px}
 .skills{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .skill{display:grid;gap:2px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.skill:hover{border-color:var(--navy)}.skill:disabled{opacity:.5}.skill span{color:var(--muted);font-size:14px}.skill .tag{color:var(--orange);font-weight:600}
+.gform{display:grid;gap:14px;max-width:440px}.gform label{display:grid;gap:6px;font-weight:600}.gform input{border:1px solid var(--muted);border-radius:8px;padding:10px 12px;background:#fff;font-weight:400}.gform small{color:var(--muted);font-weight:400}.gerr{color:#b42318}
 .thanks{background:#e8f5ee;border:1px solid #b9dfc9;color:#14532d;border-radius:12px;padding:16px 18px;display:grid;gap:6px}.tag.ok{color:var(--ok);font-weight:600}
 .empty{color:var(--muted)}.score{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
 /* listening */
@@ -122,11 +123,21 @@ function store(key, value) {
 function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 
 /* ---------- API, with the site's sign-in cookies ---------- */
+// Guest mode: the placement test from a sales link, with no account. The
+// server's guest cookie works only with this header, and only for this tab.
+var GUEST_KEY = "aa-placement-guest";
+function guestMode() { try { return sessionStorage.getItem(GUEST_KEY) === "1"; } catch (e) { return false; } }
+function setGuestMode(on) { try { if (on) sessionStorage.setItem(GUEST_KEY, "1"); else sessionStorage.removeItem(GUEST_KEY); } catch (e) {} }
+function headersFor(json) {
+  var out = json ? { "Content-Type": "application/json" } : {};
+  if (guestMode()) out["X-Placement-Guest"] = "1";
+  return out;
+}
 function ApiError(status, data) { this.status = status; this.data = data || {}; }
 function send(method, path, body, keepalive) {
   return fetch(path, {
     method: method, credentials: "same-origin", keepalive: !!keepalive,
-    headers: body ? { "Content-Type": "application/json" } : {},
+    headers: headersFor(!!body),
     body: body ? JSON.stringify(body) : undefined
   });
 }
@@ -177,6 +188,10 @@ function dialog(title, text, buttons) {
   });
 }
 async function signIn() {
+  if (guestMode()) {
+    await dialog("Please open your link again", "Your session ended. Open the placement test link you were sent, type the same name and phone, and you continue where you stopped.", [{ label: "OK", value: true, main: true }]);
+    return;
+  }
   await dialog("Please sign in again", "Your session ended. Sign in from the site in a new tab, then come back here. Your answers are kept on this device.", [{ label: "I signed in", value: true, main: true }]);
 }
 
@@ -276,7 +291,10 @@ async function placementHome() {
   var data;
   try { data = await api("GET", "placement/"); }
   catch (e) {
-    if (e.status === 401) {
+    if (e.status === 401 && guestMode()) {
+      setGuestMode(false);
+      show(placementPage([h("p", {}, "Open the placement test link you were sent again to continue.")]), "");
+    } else if (e.status === 401) {
       show(placementPage([
         h("p", {}, "Find your English level with one part of each IELTS skill: Listening, Reading, Writing and Speaking. It’s free for everyone with an Ammar Academy account."),
         h("p", { class: "acts" }, h("a", { class: "btn main", href: "/login" }, "Sign in"), " ", h("a", { class: "btn", href: "/register" }, "Create an account"))]), "");
@@ -288,9 +306,14 @@ async function placementHome() {
   }
   var done = justDone; justDone = null;
   var kids = [];
-  var finished = done && !data.sitting && data.history.length;
+  // A guest who finished sees the thank-you whenever they come back: their
+  // salesperson brings the result, and starting again isn't for them.
+  var finished = (done || guestMode()) && !data.sitting && data.history.length;
   if (finished) {
-    kids.push(h("section", { class: "thanks", role: "status" },
+    kids.push(guestMode() ? h("section", { class: "thanks", role: "status" },
+      h("h2", {}, "Thank you, we have received your answers"),
+      h("p", {}, "Our team will contact you soon with your result: your level in each part and the course we advise.")) :
+      h("section", { class: "thanks", role: "status" },
       h("h2", {}, "Thank you, you finished the placement test"),
       h("p", {}, "Our teachers mark your Writing and Speaking. Then our team contacts you with your report: your level in each part and the course we advise.")));
   } else if (done) {
@@ -307,6 +330,8 @@ async function placementHome() {
         return h("div", { class: "row" }, h("div", {}, h("b", {}, SKILL[k.skill]), h("p", {}, about(k))), h("div", { class: "acts" }, state));
       }),
       left ? null : h("p", { class: "empty" }, "All parts are submitted.")));
+  } else if (finished && guestMode()) {
+    // Nothing more to do here.
   } else if (finished) {
     kids.push(h("p", {}, h("a", { class: "btn main", href: "/" }, "Back to the site")));
   } else if (!data.exams.length) {
@@ -315,7 +340,9 @@ async function placementHome() {
     var exam = data.exams[0];
     var intro = [
       h("p", {}, "One part of each IELTS skill: Listening Part 1, Reading Passage 1, Writing Task 2 and Speaking Part 2, timed as on the exam day: about " + hours(totalMinutes(exam.skills)) + " in all. You can take the parts on different days."),
-      h("p", {}, "You don’t get a score at the end. Our teachers mark your test, and our team sends you a report with your level and the course we advise."),
+      h("p", {}, guestMode()
+        ? "You don’t get a score at the end. Our teachers mark your test, and our team contacts you with your level and the course we advise."
+        : "You don’t get a score at the end. Our teachers mark your test, and our team sends you a report with your level and the course we advise."),
       h("div", { class: "skills" }, exam.skills.map(function (k) {
         return h("div", { class: "skill" }, h("b", {}, SKILL[k.skill]), h("span", {}, about(k)));
       }))];
@@ -327,13 +354,71 @@ async function placementHome() {
     }
     kids.push(h("section", { class: "list" }, intro));
   }
-  if (data.history.length && !finished) {
+  if (data.history.length && !finished && !guestMode()) {
     kids.push(h("section", { class: "list" }, h("h2", {}, "Placement tests you took"),
       data.history.map(function (x) {
         return h("div", { class: "row" }, h("div", {}, h("b", {}, x.title), h("p", {}, "Finished on " + dayOf(x.finished_at))), h("span", { class: "empty" }, "Our team sends you the report"));
       })));
   }
   show(placementPage(kids), "");
+}
+
+/* ---------- from a sales link: name and phone, no account ---------- */
+var GUEST_TEXT = {
+  bad_name: "Type your name in English letters, as you want it on your report.",
+  bad_phone: "Check your phone number.",
+  unknown_link: "This link doesn’t work. Ask us for a new one.",
+  expired_link: "This link has ended. Ask us for a new one."
+};
+async function guestHome(token) {
+  stopExam();
+  app.style.height = "";
+  document.title = "Free placement test | Ammar Academy";
+  show("Loading…", "load");
+  setGuestMode(false);
+  var res, link = null;
+  try {
+    res = await fetch(API + "placement/guest/" + encodeURIComponent(token) + "/", { credentials: "same-origin" });
+    link = await res.json().catch(function () { return null; });
+  } catch (e) { res = null; }
+  if (!res || !res.ok) {
+    var code = link && link.code;
+    show(placementPage([h("p", {}, GUEST_TEXT[code] || "The placement test didn’t load. Check your connection."),
+      code ? null : h("p", {}, h("button", { class: "btn main", onclick: function () { guestHome(token); } }, "Try again"))]), "");
+    return;
+  }
+  var name = h("input", { name: "name", autocomplete: "name", required: true, value: link.name || "", placeholder: "e.g. Sara Ahmed" });
+  var phone = h("input", { name: "phone", type: "tel", autocomplete: "tel", required: true, value: link.phone || "", placeholder: "e.g. 01001234567" });
+  var problem = h("p", { class: "gerr", role: "alert" });
+  var go = h("button", { class: "btn main", type: "submit" }, "Continue");
+  var form = h("form", { class: "gform", onsubmit: async function (e) {
+    e.preventDefault();
+    problem.textContent = "";
+    go.disabled = true;
+    var r = null, data = null;
+    try {
+      r = await fetch(API + "placement/guest/" + encodeURIComponent(token) + "/start/", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name.value, phone: phone.value })
+      });
+      data = await r.json().catch(function () { return null; });
+    } catch (err) { r = null; }
+    go.disabled = false;
+    if (!r || !r.ok) {
+      problem.textContent = (data && GUEST_TEXT[data.code]) || "Check your connection and try again.";
+      return;
+    }
+    setGuestMode(true);
+    if (location.hash === "#/placement") placementHome(); else location.hash = "/placement";
+  } },
+    h("label", {}, "Your full name", h("small", {}, "In English letters, as you want it on your report."), name),
+    h("label", {}, "Your phone number", h("small", {}, "Our team contacts you on it with your result."), phone),
+    problem, h("div", {}, go));
+  show(placementPage([
+    h("section", { class: "list" },
+      h("p", {}, "Find your English level with the same four parts as the IELTS exam. It’s free, and you don’t need an account."),
+      form)]), "");
 }
 
 async function startPlacement(exam, data, button) {
@@ -1309,8 +1394,8 @@ async function sendAnswer(s, t, blob, seconds) {
     form.append("writer", writer); form.append("seconds", String(seconds)); form.append("file", blob, "answer");
     try {
       var path = API + "attempts/" + s.id + "/recordings/" + t.number + "/";
-      res = await fetch(path, { method: "POST", credentials: "same-origin", body: form });
-      if (res.status === 401) { await refresh(); res = await fetch(path, { method: "POST", credentials: "same-origin", body: form }); }
+      res = await fetch(path, { method: "POST", credentials: "same-origin", headers: headersFor(false), body: form });
+      if (res.status === 401) { await refresh(); res = await fetch(path, { method: "POST", credentials: "same-origin", headers: headersFor(false), body: form }); }
       data = await res.json().catch(function () { return {}; });
     } catch (e) { res = null; }
     if (res && res.ok) {
@@ -1424,7 +1509,8 @@ function speaking(p) {
 function route() {
   var m = /^#\/attempt\/([0-9a-f-]{36})$/.exec(location.hash);
   if (document.getElementById("notes")) document.getElementById("notes").remove();
-  if (m) openAttempt(m[1]); else if (location.hash === "#/placement") placementHome(); else home();
+  var g = /^#\/guest\/([A-Za-z0-9_-]{16,64})$/.exec(location.hash);
+  if (m) openAttempt(m[1]); else if (g) guestHome(g[1]); else if (location.hash === "#/placement" || guestMode()) placementHome(); else home();
 }
 window.addEventListener("hashchange", route);
 route();
