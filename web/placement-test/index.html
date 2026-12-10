@@ -7,8 +7,14 @@
 <meta name="description" content="Find your English level for free with one part of each IELTS skill: Listening, Reading, Writing and Speaking. Ammar Academy sends you a report and the course we advise.">
 <link rel="icon" href="/favicon.ico">
 <!-- The placement test runs on the IELTS exam page; this is its short address. -->
-<meta http-equiv="refresh" content="0; url=/ielts-practice/#/placement">
-<script>location.replace("/ielts-practice/#/placement");</script>
+<noscript><meta http-equiv="refresh" content="0; url=/ielts-practice/#/placement"></noscript>
+<script>
+// ?l=<link>: the placement test from a sales link, with no account.
+(function () {
+  var link = new URLSearchParams(location.search).get("l") || "";
+  location.replace(/^[A-Za-z0-9_-]{16,64}$/.test(link) ? "/ielts-practice/#/guest/" + link : "/ielts-practice/#/placement");
+})();
+</script>
 </head>
 <body>
 <p><a href="/ielts-practice/#/placement">Open the free placement test</a></p>
