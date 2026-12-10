@@ -20847,7 +20847,7 @@ return A.m(q.$0(),$async$ain)
 case 6:s=4
 break
 case 5:s=7
-return A.m(A.aBW(new A.cpq(o,A.doM("95","educational_system@1.0.4+95")),new A.cpr(q)),$async$ain)
+return A.m(A.aBW(new A.cpq(o,A.doM("96","educational_system@1.0.4+96")),new A.cpr(q)),$async$ain)
 case 7:case 4:return A.p(null,r)}})
 return A.q($async$ain,r)},
 ai8(a){return A.dfA(a)},
@@ -55958,9 +55958,9 @@ for(;;)switch(s){case 0:n=a.a
 a.sa9q(n==null?null:n)
 if(a.fx==null){q=a.to.brJ(a.rx)
 a.fx=q}n=a.fr
-a.fr=n==null?"educational_system@1.0.4+95":n
+a.fr=n==null?"educational_system@1.0.4+96":n
 n=a.p2
-a.p2=n==null?"95":n
+a.p2=n==null?"96":n
 if(a.Y)a.at.push(new A.au0())
 n=a.at
 n.push(new A.awu())
