@@ -31,6 +31,7 @@ h1,h2,h3,p{margin:0}a{color:var(--navy)}
 .pick{flex-basis:100%;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}.pick p{color:var(--muted);font-size:14px}
 .skills{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .skill{display:grid;gap:2px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.skill:hover{border-color:var(--navy)}.skill:disabled{opacity:.5}.skill span{color:var(--muted);font-size:14px}.skill .tag{color:var(--orange);font-weight:600}
+.skill.now{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange) inset}.next .count{font-size:22px;color:var(--orange)}
 .gform{display:grid;gap:14px;max-width:440px}.gform label{display:grid;gap:6px;font-weight:600}.gform input{border:1px solid var(--muted);border-radius:8px;padding:10px 12px;background:#fff;font-weight:400}.gform small{color:var(--muted);font-weight:400}.gerr{color:#b42318}
 .thanks{background:#e8f5ee;border:1px solid #b9dfc9;color:#14532d;border-radius:12px;padding:16px 18px;display:grid;gap:6px}.tag.ok{color:var(--ok);font-weight:600}
 .empty{color:var(--muted)}.score{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
@@ -325,16 +326,17 @@ async function placementHome() {
     if (mine && mine.length) kids.push(guestResults(mine));
   }
   if (data.sitting) {
-    var s = data.sitting, left = s.skills.filter(function (k) { return k.state !== "submitted"; }).length;
+    var s = data.sitting, upNext = nextOf(s.skills);
     kids.push(h("section", { class: "list" },
       h("h2", {}, "Your placement test"),
-      h("p", { class: "empty" }, "Take each part once, in any order, on the same day or on different days. Each part is timed from when you start it."),
-      s.skills.map(function (k) {
+      h("p", { class: "empty" }, "The parts run one after the other. When you submit a part, or its time ends, the next part starts by itself."),
+      s.skills.map(function (k, i) {
         var state = k.state === "submitted" ? h("span", { class: "tag ok" }, "Done") :
-          h("button", { class: "btn" + (k.state === "in_progress" ? " main" : ""), onclick: function (e) { placementSkill(k, e.currentTarget); } }, k.state === "in_progress" ? "Continue" : "Start");
+          k === upNext ? h("button", { class: "btn main", onclick: function (e) { placementSkill(k, e.currentTarget); } }, k.state === "in_progress" ? "Continue" : "Start " + SKILL[k.skill]) :
+          h("span", { class: "empty" }, i ? "After " + SKILL[s.skills[i - 1].skill] : "");
         return h("div", { class: "row" }, h("div", {}, h("b", {}, SKILL[k.skill]), h("p", {}, about(k))), h("div", { class: "acts" }, state));
       }),
-      left ? null : h("p", { class: "empty" }, "All parts are submitted.")));
+      upNext ? null : h("p", { class: "empty" }, "All parts are submitted.")));
   } else if (finished && guestMode()) {
     // Nothing more to do here.
   } else if (finished) {
@@ -482,6 +484,78 @@ async function placementSkill(k, button) {
     await dialog("This part didn’t open", "Check your connection and try again.", [{ label: "OK", value: true, main: true }]);
     placementHome();
   }
+}
+
+/* ---------- one part after the other ---------- */
+// After a part is submitted (or its time ends) the next part opens by
+// itself after a short countdown, so the student never has to find it.
+// Listening is the exception: its recordings need a tap to play.
+var NEXT_SECONDS = 10;
+function nextOf(skills) {
+  return skills.find(function (k) { return k.state === "in_progress"; }) ||
+    skills.find(function (k) { return k.state === "not_started"; }) || null;
+}
+function toPlacement() {
+  if (location.hash === "#/placement") placementHome(); else location.hash = "/placement";
+}
+async function nextPart(doneSkill) {
+  stopExam();
+  app.style.height = "";
+  // A reload from here opens the placement page, not the part just sent.
+  try { history.replaceState(null, "", "#/placement"); } catch (e) { /* old browser */ }
+  show("Loading…", "load");
+  var data = null;
+  try { data = await api("GET", "placement/"); } catch (e) { /* the placement page says what to do */ }
+  var next = data && data.sitting ? nextOf(data.sitting.skills) : null;
+  justDone = doneSkill;
+  if (!next) return placementHome();
+  justDone = null;
+  partBreak(doneSkill, next, data.sitting.skills);
+}
+function partBreak(doneSkill, next, skills) {
+  var left = NEXT_SECONDS, timer = null, going = false;
+  var speaking = next.skill === "speaking", cantRecord = speaking && !canRecord();
+  var auto = !cantRecord && next.skill !== "listening";
+  var count = h("b", { class: "count" }, String(left));
+  var start = h("button", { class: "btn main", onclick: go }, (next.state === "in_progress" ? "Continue " : "Start ") + SKILL[next.skill] + (auto ? " now" : ""));
+  var tip = speaking
+    ? "Find a quiet place. Allow the microphone when your browser asks. You answer one question at a time, and each answer is recorded once."
+    : next.skill === "listening"
+    ? "Each recording plays once and can’t be paused. Check your sound first."
+    : "You have " + next.minutes + " minutes. The clock keeps running if you close the page, and your answers are submitted when it ends.";
+  var steps = h("div", { class: "skills" }, skills.map(function (k) {
+    var done = k.state === "submitted" || k.skill === doneSkill;
+    return h("div", { class: "skill" + (k === next ? " now" : "") }, h("b", {}, (done ? "✓ " : "") + SKILL[k.skill]), h("span", {}, done ? "Done" : k === next ? "Next" : about(k)));
+  }));
+  function stop() { clearInterval(timer); window.removeEventListener("hashchange", stop); }
+  async function go() {
+    if (going) return;
+    going = true; stop(); start.disabled = true;
+    try {
+      var a = await api("POST", "placement/skills/" + next.skill + "/start/");
+      location.hash = "/attempt/" + a.id;
+    } catch (e) {
+      if (e.status === 401) { await signIn(); return toPlacement(); }
+      await dialog("This part didn’t open", "Check your connection and try again.", [{ label: "OK", value: true, main: true }]);
+      toPlacement();
+    }
+  }
+  show(placementPage([h("section", { class: "list next", role: "status" },
+    h("h2", {}, SKILL[doneSkill] + " is submitted. Thank you."),
+    steps,
+    h("h2", {}, "Next: " + SKILL[next.skill]),
+    h("p", {}, about(next) + ". " + tip),
+    cantRecord ? h("p", { class: "gerr" }, "This browser can’t record. Open the same link in Chrome, Edge or Safari to take the Speaking part.") :
+      auto ? h("p", {}, "It starts in ", count, " seconds.") : null,
+    cantRecord ? null : h("p", { class: "acts" },
+      next.skill === "listening" ? [h("button", { class: "btn", onclick: beep }, "Play a test sound"), " "] : null, start))]), "");
+  if (!auto) return;
+  window.addEventListener("hashchange", stop);
+  timer = setInterval(function () {
+    left -= 1;
+    count.textContent = String(Math.max(0, left));
+    if (left <= 0) go();
+  }, 1000);
 }
 
 function beep() {
@@ -707,7 +781,7 @@ async function submit(timeOver) {
     var data = await api("POST", "attempts/" + s.id + "/submit/", payload());
     s.done = true; s.dirty = false;
     store("ielts-" + s.id, null); store("ielts-check-" + s.id, null);
-    if (S === s) setup(data);
+    if (S === s) { if (s.data.placement) nextPart(s.skill); else setup(data); }
   } catch (e) {
     s.submitting = false;
     if (S !== s) return;
