@@ -1084,6 +1084,20 @@
     "course_correct": "الإجابات الصحيحة {correct}/{total}",
     "xp": "إجمالي {xp} XP",
     "show_all": "عرض الكل ({count})",
-    "show_less": "عرض أقل"
+    "show_less": "عرض أقل",
+    "parent_phone_required": "من فضلك أدخل رقم هاتف ولي الأمر",
+    "password_hint": "6 أحرف على الأقل تحتوي على حروف وأرقام",
+    "password_min_length": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+    "password_letters_and_numbers": "يجب أن تحتوي كلمة المرور على حروف وأرقام",
+    "fix_errors": "يرجى مراجعة الحقول المحددة باللون الأحمر",
+    "level": "المستوى {level}",
+    "progress_percent": "التقدم {percent}%",
+    "attendance_count": "الحضور {attended}/{total}",
+    "report_link_title": "رابط التقرير الأسبوعي الدائم",
+    "report_link_note": "احفظ هذا الرابط أو شاركه مرة واحدة — يعرض دائمًا أحدث الدرجات والحضور والتقدم.",
+    "copy_link": "نسخ الرابط",
+    "link_copied": "تم نسخ رابط التقرير الأسبوعي",
+    "unauthorized_title": "ليس لديك صلاحية عرض هذا التقرير",
+    "unauthorized_body": "هذا الحساب غير مرتبط بهذا الطالب. يرجى تسجيل الدخول بحساب ولي الأمر المرتبط بالطالب."
   }
 }

@@ -1083,6 +1083,20 @@
     "course_correct": "Correct answers {correct}/{total}",
     "xp": "{xp} XP in total",
     "show_all": "Show all {count}",
-    "show_less": "Show less"
+    "show_less": "Show less",
+    "parent_phone_required": "Please enter your parent's phone number",
+    "password_hint": "At least 6 characters with letters and numbers",
+    "password_min_length": "Password must be at least 6 characters",
+    "password_letters_and_numbers": "Password must contain both letters and numbers",
+    "fix_errors": "Please check the highlighted fields",
+    "level": "Level {level}",
+    "progress_percent": "Progress {percent}%",
+    "attendance_count": "Attendance {attended}/{total}",
+    "report_link_title": "Permanent weekly report link",
+    "report_link_note": "Save or share this link once — it always shows the latest grades, attendance, and progress.",
+    "copy_link": "Copy link",
+    "link_copied": "Weekly report link copied",
+    "unauthorized_title": "You do not have access to this report",
+    "unauthorized_body": "This account is not linked to this student. Please sign in with the linked parent account."
   }
 }
