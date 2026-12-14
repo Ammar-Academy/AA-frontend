@@ -1140,7 +1140,7 @@
     "zoom_url_field": "Zoom meeting URL",
     "zoom_url_required": "Please enter the Zoom meeting URL.",
     "zoom_url_invalid": "Please enter a valid URL starting with https:// or http://",
-    "availability_title": "Find a Slot",
+    "availability_title": "Free time",
     "availability_subtitle": "Set your recurring weekly free time slots so admins can schedule new classes for you.",
     "availability_privacy_note": "Private to you and academy admins — these availability slots are never shown to students or parents.",
     "availability_load_error": "Could not load your availability slots. Please try again.",
