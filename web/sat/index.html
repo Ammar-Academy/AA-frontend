@@ -223,6 +223,21 @@ footer.site a{color:rgba(255,255,255,.75)}
 .form-card{box-shadow:0 20px 50px rgba(14,15,59,.12);border:1px solid var(--line)}
 .sticky{background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(14,15,59,.07)}
 .sticky .msg{color:var(--navy)} .sticky .bar{background:#EDE7DD}
+/* 72-hour offer (15 Dec 2026) */
+.offer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:22px;padding:18px 24px;margin-bottom:22px;box-shadow:0 14px 34px rgba(14,15,59,.18)}
+.offer-txt{display:flex;flex-direction:column;gap:4px}
+.offer-txt b{font-size:21px;font-weight:900;color:var(--orange)}
+.offer-txt span{color:rgba(255,255,255,.85);font-weight:600}
+.offer-clock{display:flex;align-items:flex-start;gap:6px}
+.offer-clock span{display:flex;flex-direction:column;align-items:center;min-width:62px;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 6px}
+.offer-clock b{font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.offer-clock small{font-size:12px;color:rgba(255,255,255,.75);font-weight:700}
+.offer-clock i{font-style:normal;font-size:26px;font-weight:900;padding-top:8px;color:var(--orange)}
+.offer-over{background:var(--orange-tint);color:var(--navy);border-radius:18px;padding:14px 20px;margin-bottom:22px;font-weight:800;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.offer-over[hidden],.offer[hidden],.offer-mini[hidden]{display:none}
+.offer-mini{text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:var(--orange-tint);color:var(--orange-dk);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:900;white-space:nowrap}
+.offer-mini b{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.offer{padding:16px;justify-content:center;text-align:center}.offer-txt b{font-size:18px}.offer-clock span{min-width:56px}.offer-clock b{font-size:26px}.sticky .msg{flex-wrap:wrap;justify-content:center;gap:6px 10px}}
 .video-box{box-shadow:0 18px 40px rgba(14,15,59,.15)}
 
 .price.best{background:#fff;color:var(--ink);border:2px solid var(--orange);box-shadow:0 18px 40px rgba(247,147,30,.18)}
@@ -700,10 +715,15 @@ footer.site a{color:rgba(255,255,255,.75)}
 <section id="pricing">
   <div class="wrap">
     <div class="head"><span class="kicker">الباقات والأسعار</span><h2>استثمار في مستقبل ابنك — اختار البداية المناسبة</h2><p class="lead">ابدأ بحصة مجانية الأول، وبعدها قرّر على راحتك.</p></div>
+    <div class="offer" data-offer>
+      <div class="offer-txt"><b>عرض خاص ليك لمدة 72 ساعة</b><span>الأسعار دي ليك لحد ما العدّاد يخلص، وبعدها ترجع للسعر الأصلي.</span></div>
+      <div class="offer-clock" dir="ltr" role="timer" aria-label="الوقت الباقي على العرض"><span><b data-t="h">72</b><small>ساعة</small></span><i>:</i><span><b data-t="m">00</b><small>دقيقة</small></span><i>:</i><span><b data-t="s">00</b><small>ثانية</small></span></div>
+    </div>
+    <div class="offer-over" data-offer-over hidden><span>عرض الـ72 ساعة خلص — كلمنا على الواتساب نشوف الأنسب لابنك.</span><a class="btn wa" href="https://wa.me/201031937388" data-wa><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>كلمنا واتساب</a></div>
     <div class="price-grid">
-      <div class="price best"><span class="ribbon">الأكثر طلباً — وفّر 3,600 جنيه</span><h3>الباقة الكاملة: إنجليزي + ماث</h3><span class="meta">46 حصة — Premium</span><div class="amt"><b dir="ltr">11,900</b><span>جنيه</span><s>15,500 جنيه</s></div><p>الإنجليزي والماث في برنامج واحد منظّم.</p><a class="btn" href="#form" data-cta="price-bundle">استفيد بحصة مجانية</a></div>
-      <div class="price"><h3>كورس الإنجليزي</h3><span class="meta">22 حصة — Premium</span><div class="amt"><b dir="ltr">7,500</b><span>جنيه</span></div><p>القراءة والكتابة، المفردات، القواعد، استراتيجيات الحل وإدارة الوقت.</p><a class="btn" href="#form" data-cta="price-english">استفيد بحصة مجانية</a></div>
-      <div class="price"><h3>كورس الماث</h3><span class="meta">24 حصة — Premium</span><div class="amt"><b dir="ltr">8,000</b><span>جنيه</span></div><p>الجبر والهندسة وحل المسائل، وتدريب مستمر على أسئلة زي الامتحان الحقيقي.</p><a class="btn" href="#form" data-cta="price-math">استفيد بحصة مجانية</a></div>
+      <div class="price best"><span class="ribbon" data-ribbon>الأكثر طلباً — وفّر 2,100 جنيه في العرض</span><h3>الباقة الكاملة: إنجليزي + ماث</h3><span class="meta">46 حصة — Premium</span><div class="amt"><b dir="ltr" data-price="bundle">11,900</b><span>جنيه</span><s data-was="bundle">14,000 جنيه</s></div><p>الإنجليزي والماث في برنامج واحد منظّم.</p><a class="btn" href="#form" data-cta="price-bundle">استفيد بحصة مجانية</a></div>
+      <div class="price"><h3>كورس الإنجليزي</h3><span class="meta">22 حصة — Premium</span><div class="amt"><b dir="ltr" data-price="english">7,500</b><span>جنيه</span><s data-was="english">8,000 جنيه</s></div><p>القراءة والكتابة، المفردات، القواعد، استراتيجيات الحل وإدارة الوقت.</p><a class="btn" href="#form" data-cta="price-english">استفيد بحصة مجانية</a></div>
+      <div class="price"><h3>كورس الماث</h3><span class="meta">24 حصة — Premium</span><div class="amt"><b dir="ltr" data-price="math">8,000</b><span>جنيه</span><s data-was="math">8,500 جنيه</s></div><p>الجبر والهندسة وحل المسائل، وتدريب مستمر على أسئلة زي الامتحان الحقيقي.</p><a class="btn" href="#form" data-cta="price-math">استفيد بحصة مجانية</a></div>
     </div>
     <div class="price-grid">
       <div class="price"><h3>إنجليزي متقدم</h3><span class="meta">12 حصة — Advanced</span><div class="amt"><b dir="ltr">3,900</b><span>جنيه</span></div><p>بعد التأسيس: أصعب أنماط الأسئلة، تحليل الأخطاء ورفع سرعة الحل.</p><a class="btn" href="#form" data-cta="price-adv-english">استفيد بحصة مجانية</a></div>
@@ -782,7 +802,7 @@ footer.site a{color:rgba(255,255,255,.75)}
 
 <div class="sticky" role="complementary" aria-label="احجز حصتك المجانية">
   <div class="wrap">
-    <div class="msg"><span data-sticky-text>أول حصة مجاناً — جرّب قبل ما تقرّر</span><span class="bar" data-sticky-bar hidden><i data-bar></i></span></div>
+    <div class="msg"><span data-sticky-text>أول حصة مجاناً — جرّب قبل ما تقرّر</span><span class="bar" data-sticky-bar hidden><i data-bar></i></span><a class="offer-mini" href="#pricing" data-offer-mini hidden>⏳ العرض ينتهي بعد <b dir="ltr" data-offer-left>72:00:00</b></a></div>
     <div class="acts">
       <a class="btn" href="#form" data-cta="sticky">استفيد بحصة مجانية</a>
       <a class="btn wa" href="https://wa.me/201031937388" data-wa aria-label="كلمنا على الواتساب"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg><span class="t">واتساب</span></a>
@@ -893,6 +913,54 @@ footer.site a{color:rgba(255,255,255,.75)}
   function seats(n) { return n === 1 ? "مكان واحد" : n === 2 ? "مكانين" : n <= 10 ? n + " أماكن" : n + " مكان"; }
   function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
 
+  // ── 72-hour offer (15 Dec 2026) ──────────────────────────────────────────
+  // Each visitor gets the offer prices for 72 hours from their first visit on this browser. A lead's own link from the
+  // CRM (?l=) asks the CRM instead, so that lead sees the same countdown on any device. The form sends the end to the CRM.
+  var OFFER_API = "https://crm.ammar-academy.com/api/public/offer";
+  var OFFER_MS = 72 * 3600 * 1000, OFFER_KEY = "aa_sat_offer_end";
+  var PRICES = {
+    bundle:  { offer: "11,900", was: "14,000 جنيه", after: "14,000", afterWas: "15,500 جنيه" },
+    english: { offer: "7,500",  was: "8,000 جنيه",  after: "8,000",  afterWas: "" },
+    math:    { offer: "8,000",  was: "8,500 جنيه",  after: "8,500",  afterWas: "" }
+  };
+  var RIBBON = { offer: "الأكثر طلباً — وفّر 2,100 جنيه في العرض", after: "الأكثر طلباً — وفّر 1,500 جنيه" };
+  var readEnd = function () { try { var v = Number(localStorage.getItem(OFFER_KEY)); return v > 0 ? v : 0; } catch (e) { return 0; } };
+  var saveEnd = function (v) { try { localStorage.setItem(OFFER_KEY, String(v)); } catch (e) {} };
+  var offerEnd = readEnd();
+  if (!offerEnd || offerEnd > Date.now() + OFFER_MS + 60000) { offerEnd = Date.now() + OFFER_MS; saveEnd(offerEnd); }
+  var offerLive = null;
+  var two = function (n) { return (n < 10 ? "0" : "") + n; };
+  function renderOffer() {
+    var ms = offerEnd - Date.now(), live = ms > 0;
+    if (live) {
+      var t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+      document.querySelectorAll("[data-t=h]").forEach(function (el) { el.textContent = two(h); });
+      document.querySelectorAll("[data-t=m]").forEach(function (el) { el.textContent = two(m); });
+      document.querySelectorAll("[data-t=s]").forEach(function (el) { el.textContent = two(s); });
+      document.querySelectorAll("[data-offer-left]").forEach(function (el) { el.textContent = two(h) + ":" + two(m) + ":" + two(s); });
+    }
+    if (live === offerLive) return;
+    offerLive = live;
+    document.querySelectorAll("[data-offer]").forEach(function (el) { el.hidden = !live; });
+    document.querySelectorAll("[data-offer-mini]").forEach(function (el) { el.hidden = !live; });
+    document.querySelectorAll("[data-offer-over]").forEach(function (el) { el.hidden = live; });
+    Object.keys(PRICES).forEach(function (k) {
+      var p = PRICES[k];
+      document.querySelectorAll('[data-price="' + k + '"]').forEach(function (el) { el.textContent = live ? p.offer : p.after; });
+      document.querySelectorAll('[data-was="' + k + '"]').forEach(function (el) { var w = live ? p.was : p.afterWas; el.textContent = w; el.hidden = !w; });
+    });
+    document.querySelectorAll("[data-ribbon]").forEach(function (el) { el.textContent = live ? RIBBON.offer : RIBBON.after; });
+  }
+  renderOffer();
+  setInterval(renderOffer, 1000);
+  var offerToken = params.get("l");
+  if (offerToken && /^[A-Za-z0-9_-]{20,64}$/.test(offerToken)) {
+    fetch(OFFER_API, { method: "POST", mode: "cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ token: offerToken }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) { var t = b && b.endsAt ? Date.parse(b.endsAt) : NaN; if (t > 0) { offerEnd = t; saveEnd(t); offerLive = null; renderOffer(); } })
+      .catch(function () {});
+  }
+
   // ── The form ─────────────────────────────────────────────────────────────
   var form = document.getElementById("lead-form");
   var errBox = form.querySelector("[data-error]");
@@ -915,7 +983,7 @@ footer.site a{color:rgba(255,255,255,.75)}
     fetch(CRM, {
       method: "POST", mode: "cors", headers: { "content-type": "application/json" },
       body: JSON.stringify({ name: get("name"), phone: get("phone"), role: get("role"), grade: get("grade"), diploma: get("diploma"), course: get("course"),
-        website: get("website"), elapsedMs: Math.min(Date.now() - opened, 3600000), page: "ammar-academy.com/sat", tracking: t })
+        website: get("website"), elapsedMs: Math.min(Date.now() - opened, 3600000), page: "ammar-academy.com/sat", offerEndsAt: new Date(offerEnd).toISOString(), tracking: t })
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, body: b }; }); })
       .then(function (r) {
         if (r.status === 200 || r.status === 429) {
