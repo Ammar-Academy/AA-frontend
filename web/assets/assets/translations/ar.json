@@ -833,7 +833,12 @@
     "mode_simulation": "Simulation (بتايمر زي الامتحان)",
     "real_test_note": "الطالب يحل الاختبار من صفحة Real Tests بالتايمر بتاعه، والدرجة بتظهر هنا.",
     "kind_real_test": "Real Test، بيتحل من صفحته",
-    "kind_ielts": "اختبار IELTS، بيتحل من صفحة اختبارات IELTS"
+    "kind_ielts": "اختبار IELTS، بيتحل من صفحة اختبارات IELTS",
+    "mark_with_ai": "التصحيح بالذكاء الاصطناعي",
+    "marking_with_ai": "جارٍ التصحيح بالذكاء الاصطناعي…",
+    "ai_draft_ready": "اقترح الذكاء الاصطناعي تصحيح {count} إجابات. راجعها وعدّلها قبل الحفظ.",
+    "ai_review_note": "الذكاء الاصطناعي يقترح مسودة فقط — راجعها وعدّلها قبل الحفظ.",
+    "ai_error": "تعذر تشغيل التصحيح بالذكاء الاصطناعي. حاول مرة أخرى."
   },
   "teacher_workbench": {
     "title": "للتصحيح",
@@ -1033,7 +1038,26 @@
     "to_assignments": "واجباتي",
     "live_now": "مباشر الآن",
     "open_quiz": "افتح",
-    "join_card_body": "لديك رمز من معلمك؟ انضم إلى الاختبار من هنا."
+    "join_card_body": "لديك رمز من معلمك؟ انضم إلى الاختبار من هنا.",
+    "live_analytics": "التحليلات المباشرة",
+    "refresh": "تحديث",
+    "most_missed": "أكثر سؤال أُخطئ فيه",
+    "most_correct": "أكثر سؤال أُجيب عنه بشكل صحيح",
+    "accuracy_chart_title": "دقة الإجابات لكل سؤال",
+    "score_distribution_title": "توزيع الدرجات",
+    "status_correct": "صحيح",
+    "status_wrong": "خطأ",
+    "status_unanswered": "لم يُجب",
+    "who_got_right": "أجابوا بشكل صحيح ({count})",
+    "who_got_wrong": "أجابوا بشكل خاطئ ({count})",
+    "who_unanswered": "لم يجيبوا ({count})",
+    "participant_breakdown_title": "{name} — تفاصيل الإجابات",
+    "submitted_answer_label": "إجابة الطالب: {answer}",
+    "correct_answer_label": "الإجابة الصحيحة: {answer}",
+    "view_answers": "عرض الإجابات",
+    "tap_student_hint": "اضغط على أي مشارك لعرض تفاصيل إجاباته لكل سؤال.",
+    "tap_question_hint": "اضغط على أي سؤال لمعرفة من أجاب صح ومن أخطأ.",
+    "close": "إغلاق"
   },
   "my_classes": {
     "title": "حصصي",

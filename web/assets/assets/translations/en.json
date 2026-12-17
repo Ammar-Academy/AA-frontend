@@ -832,7 +832,12 @@
     "mode_simulation": "Simulation (timed, like the exam)",
     "real_test_note": "Students take it on the Real Tests page, with its own timer. Their score comes back here.",
     "kind_real_test": "Real Test, taken on its own page",
-    "kind_ielts": "IELTS test, taken on the IELTS tests page"
+    "kind_ielts": "IELTS test, taken on the IELTS tests page",
+    "mark_with_ai": "Mark with AI",
+    "marking_with_ai": "Marking with AI…",
+    "ai_draft_ready": "AI drafted marks for {count} answers. Review and edit before saving.",
+    "ai_review_note": "AI only suggests a draft — review and edit before saving.",
+    "ai_error": "Couldn't run AI marking. Please try again."
   },
   "teacher_workbench": {
     "title": "To mark",
@@ -1032,7 +1037,26 @@
     "to_assignments": "My Assignments",
     "live_now": "Live now",
     "open_quiz": "Open",
-    "join_card_body": "Got a code from your teacher? Join the quiz here."
+    "join_card_body": "Got a code from your teacher? Join the quiz here.",
+    "live_analytics": "Live analytics",
+    "refresh": "Refresh",
+    "most_missed": "Most missed question",
+    "most_correct": "Most answered correctly",
+    "accuracy_chart_title": "Per-question accuracy",
+    "score_distribution_title": "Score distribution",
+    "status_correct": "Correct",
+    "status_wrong": "Wrong",
+    "status_unanswered": "Unanswered",
+    "who_got_right": "Answered correctly ({count})",
+    "who_got_wrong": "Answered wrongly ({count})",
+    "who_unanswered": "Unanswered ({count})",
+    "participant_breakdown_title": "{name} — Question breakdown",
+    "submitted_answer_label": "Submitted: {answer}",
+    "correct_answer_label": "Correct: {answer}",
+    "view_answers": "View answers",
+    "tap_student_hint": "Click any participant to inspect every question they answered.",
+    "tap_question_hint": "Click any question bar or row to see who answered right or wrong.",
+    "close": "Close"
   },
   "my_classes": {
     "title": "My classes",
