@@ -698,7 +698,13 @@
     "overall": "الأداء العام",
     "export_title": "تصدير التقرير",
     "export_done": "تم تصدير التقرير",
-    "export_failed": "تعذر تصدير التقرير"
+    "export_failed": "تعذر تصدير التقرير",
+    "generate_report_link": "إنشاء رابط تقرير مباشر",
+    "report_link_note": "يتحدث هذا الرابط تلقائياً بأحدث حضور ودرجات وملاحظات الطالب.",
+    "copy_report_link": "نسخ الرابط",
+    "open_report_link": "فتح",
+    "report_link_copied": "تم نسخ رابط التقرير",
+    "report_link_failed": "تعذر إنشاء رابط التقرير"
   },
   "reports": {
     "title": "التقارير",
@@ -1220,7 +1226,12 @@
     "copy_link": "نسخ الرابط",
     "link_copied": "تم نسخ رابط التقرير الأسبوعي",
     "unauthorized_title": "ليس لديك صلاحية عرض هذا التقرير",
-    "unauthorized_body": "هذا الحساب غير مرتبط بهذا الطالب. يرجى تسجيل الدخول بحساب ولي الأمر المرتبط بالطالب."
+    "unauthorized_body": "هذا الحساب غير مرتبط بهذا الطالب. يرجى تسجيل الدخول بحساب ولي الأمر المرتبط بالطالب.",
+    "teacher_notes_title": "ملاحظات المدرس",
+    "teacher_notes_empty": "لا توجد ملاحظات من المدرس بعد.",
+    "public_report_auto_note": "تقرير مباشر · يتحدث تلقائياً",
+    "invalid_report_link_title": "رابط التقرير غير صالح",
+    "invalid_report_link_body": "هذا الرابط غير صالح أو لم يعد مفعلاً. يرجى طلب رابط جديد من المدرس أو الأكاديمية."
   },
   "teacher_workspace": {
     "upcoming_session": "الحصة القادمة",

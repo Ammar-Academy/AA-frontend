@@ -697,7 +697,13 @@
     "overall": "Overall",
     "export_title": "Export report",
     "export_done": "Report exported",
-    "export_failed": "Could not export the report"
+    "export_failed": "Could not export the report",
+    "generate_report_link": "Generate a Report Link",
+    "report_link_note": "This link updates automatically with the student's latest attendance, grades, and notes.",
+    "copy_report_link": "Copy link",
+    "open_report_link": "Open",
+    "report_link_copied": "Report link copied",
+    "report_link_failed": "Could not generate the report link"
   },
   "reports": {
     "title": "Reports",
@@ -1219,7 +1225,12 @@
     "copy_link": "Copy link",
     "link_copied": "Weekly report link copied",
     "unauthorized_title": "You do not have access to this report",
-    "unauthorized_body": "This account is not linked to this student. Please sign in with the linked parent account."
+    "unauthorized_body": "This account is not linked to this student. Please sign in with the linked parent account.",
+    "teacher_notes_title": "Teacher notes",
+    "teacher_notes_empty": "No teacher notes yet.",
+    "public_report_auto_note": "Live report · updates automatically",
+    "invalid_report_link_title": "Report link not found",
+    "invalid_report_link_body": "This report link is invalid or no longer active. Please ask the teacher or academy for a new link."
   },
   "teacher_workspace": {
     "upcoming_session": "Upcoming session",
