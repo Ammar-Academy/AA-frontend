@@ -1234,6 +1234,13 @@
   },
   "teacher_workspace": {
     "upcoming_session": "Upcoming session",
+    "lessons_title": "Lessons",
+    "lessons_subtitle": "Interactive HTML lessons and presentations assigned to your account.",
+    "lessons_empty": "No interactive lessons are assigned to your account.",
+    "lessons_load_error": "Could not load this interactive lesson. Please try again.",
+    "open_lesson": "Open lesson",
+    "open_new_tab": "Open in new tab",
+    "back_to_lessons": "Back to lessons",
     "no_upcoming_session": "No upcoming sessions scheduled right now.",
     "open_schedule": "Open schedule",
     "untitled_session": "Live class",

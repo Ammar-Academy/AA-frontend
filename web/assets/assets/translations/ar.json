@@ -1235,6 +1235,13 @@
   },
   "teacher_workspace": {
     "upcoming_session": "الحصة القادمة",
+    "lessons_title": "الدروس التفاعلية",
+    "lessons_subtitle": "الدروس والعروض التفاعلية المخصصة لحسابك.",
+    "lessons_empty": "لا توجد دروس تفاعلية مخصصة لحسابك.",
+    "lessons_load_error": "تعذر تحميل الدرس التفاعلي. يرجى المحاولة مرة أخرى.",
+    "open_lesson": "فتح الدرس",
+    "open_new_tab": "فتح في تبويب جديد",
+    "back_to_lessons": "العودة للدروس",
     "no_upcoming_session": "لا توجد حصص قادمة مجدولة حاليًا.",
     "open_schedule": "فتح الجدول",
     "untitled_session": "حصة مباشرة",
