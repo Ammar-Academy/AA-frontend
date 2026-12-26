@@ -909,7 +909,7 @@
     "mine": "خاص بي",
     "edit": "تعديل",
     "make_version": "أنشئ نسختي",
-    "from_bank": "أنشئ من بنك الأسئلة",
+    "from_bank": "إنشاء اختبار مباشر جديد",
     "editor_title": "اختباري",
     "title_label": "العنوان",
     "editor_note": "نسختك الخاصة: عدّلها كما تشاء، ويبقى الاختبار الأصلي كما هو.",
@@ -1067,7 +1067,33 @@
     "view_answers": "عرض الإجابات",
     "tap_student_hint": "اضغط على أي مشارك لعرض تفاصيل إجاباته لكل سؤال.",
     "tap_question_hint": "اضغط على أي سؤال لمعرفة من أجاب صح ومن أخطأ.",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "add_question": "إضافة سؤال",
+    "real_test_mode": "وضع الاختبار الحقيقي (سؤال واحد في كل خطوة)",
+    "real_test_mode_hint": "يعرض سؤالاً واحداً أو قطعة قراءة واحدة في كل خطوة بدلاً من القائمة الكاملة.",
+    "question_type": "نوع السؤال",
+    "type_mcq": "اختيار من متعدد (MCQ)",
+    "type_essay": "مقالي (Essay)",
+    "type_short": "إجابة قصيرة (Short Answer)",
+    "type_match": "توصيل (Match)",
+    "type_gaps": "أكمل الفراغات (Fill The Gaps)",
+    "points_label": "الدرجة",
+    "question_text": "نص السؤال",
+    "question_required": "يرجى كتابة نص السؤال.",
+    "mcq_validation": "أضف خيارين على الأقل وحدد الإجابة الصحيحة.",
+    "short_answers_label": "الإجابات المقبولة (اختياري، مفصولة بفاصلة)",
+    "short_answers_hint": "اتركه فارغاً للتصحيح اليدوي أو اكتب الإجابات المقبولة",
+    "short_answer_hint": "اكتب إجابتك القصيرة...",
+    "gaps_answers_label": "إجابات الفراغات (بالترتيب ومفصولة بفاصلة)",
+    "gaps_answers_hint": "استخدم ___ في نص السؤال ثم اكتب الإجابات بالترتيب",
+    "gaps_validation": "أدخل إجابة واحدة على الأقل للفراغات.",
+    "match_validation": "أضف زوجين للتوصيل على الأقل.",
+    "add_pair": "إضافة زوج",
+    "attach_image": "إرفاق صورة",
+    "attach_audio": "إرفاق صوت",
+    "attach_passage": "إرفاق قطعة قراءة (عرض مقسّم)",
+    "passage_title": "عنوان القطعة (اختياري)",
+    "passage_text": "نص القطعة"
   },
   "my_classes": {
     "title": "حصصي",
@@ -1099,7 +1125,9 @@
     "status_ended": "انتهت",
     "minutes": "{count} دقيقة",
     "teacher": "المدرس: {name}",
-    "students": "{count} طالب"
+    "students": "{count} طالب",
+    "status_running": "جارية الآن",
+    "upcoming_today": "اليوم"
   },
   "blog_writing": {
     "menu": "اكتب في المدونة",
@@ -1324,7 +1352,9 @@
     "edit": "تعديل",
     "delete": "حذف",
     "save": "حفظ",
-    "action_failed": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    "action_failed": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "saving": "جارٍ الحفظ..."
   },
   "teacher_portal": {
     "create_content_btn": "إنشاء واجب / اختبار",
@@ -1425,5 +1455,49 @@
     "mark_correct": "صحيح",
     "mark_wrong": "خطأ",
     "mark_pending": "غير مصحح"
+  },
+  "teacher_schedule": {
+    "hour": "الساعة",
+    "minute": "الدقيقة",
+    "invalid_time": "يرجى إدخال وقت صحيح (الساعة 1-12، الدقيقة 00-59).",
+    "open_duration": "مفتوحة (Opened)",
+    "recurrence": "التكرار",
+    "recurrence_none": "مرة واحدة",
+    "recurrence_weekly": "أسبوعياً",
+    "recurrence_monthly": "شهرياً"
+  },
+  "teacher_filters": {
+    "course": "الكورس",
+    "all_courses": "كل الكورسات",
+    "group": "المجموعة",
+    "all_groups": "كل المجموعات",
+    "student": "الطالب",
+    "all_students": "كل الطلاب",
+    "date": "التاريخ",
+    "clear": "مسح الفلاتر"
+  },
+  "teacher_lessons": {
+    "new_folder": "مجلد جديد",
+    "folder_name": "اسم المجلد",
+    "all_folders": "كل الدروس",
+    "search_hint": "ابحث في المجلدات والدروس...",
+    "upload_html": "رفع ملف HTML",
+    "upload_pptx": "رفع PowerPoint",
+    "choose_file": "اختر ملفاً",
+    "file_type_error": "يُسمح فقط بملفات .html أو .ppt أو .pptx.",
+    "shared_badge": "مشترك من الأكاديمية",
+    "open_pptx": "فتح / تحميل"
+  },
+  "teacher_announcements": {
+    "title": "الإعلانات",
+    "subtitle": "إنشاء وفلترة الإعلانات الموجهة حسب الكورس والمجموعة والطالب والتاريخ.",
+    "new": "إعلان جديد",
+    "empty": "لا توجد إعلانات مطابقة للفلاتر الحالية.",
+    "field_title": "العنوان",
+    "field_content": "نص الإعلان",
+    "required": "يرجى إدخال العنوان ونص الإعلان.",
+    "students_optional": "تحديد طلاب معينين (اختياري)",
+    "schedule_date": "تاريخ الجدولة (اختياري)",
+    "send": "نشر الإعلان"
   }
 }
