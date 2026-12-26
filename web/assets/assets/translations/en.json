@@ -908,7 +908,7 @@
     "mine": "Mine",
     "edit": "Edit",
     "make_version": "Make my version",
-    "from_bank": "Build from the question bank",
+    "from_bank": "Build a new live quiz",
     "editor_title": "My quiz",
     "title_label": "Title",
     "editor_note": "Your own copy: change it freely. The original test stays as it is.",
@@ -1066,7 +1066,33 @@
     "view_answers": "View answers",
     "tap_student_hint": "Click any participant to inspect every question they answered.",
     "tap_question_hint": "Click any question bar or row to see who answered right or wrong.",
-    "close": "Close"
+    "close": "Close",
+    "add_question": "Add Question",
+    "real_test_mode": "Real Test mode (one question at a time)",
+    "real_test_mode_hint": "Show one question or passage group per step instead of a scrolling list.",
+    "question_type": "Question type",
+    "type_mcq": "MCQ (Multiple Choice)",
+    "type_essay": "Essay",
+    "type_short": "Short Answer",
+    "type_match": "Match",
+    "type_gaps": "Fill The Gaps",
+    "points_label": "Points",
+    "question_text": "Question text",
+    "question_required": "Please enter the question text.",
+    "mcq_validation": "Add at least 2 options and mark the correct one.",
+    "short_answers_label": "Accepted short answers (optional, comma-separated)",
+    "short_answers_hint": "Leave blank to grade manually, or enter e.g. photosynthesis, light energy",
+    "short_answer_hint": "Type your short answer...",
+    "gaps_answers_label": "Blank answers (comma-separated in order)",
+    "gaps_answers_hint": "Use ___ in the question text, then enter e.g. Paris, France",
+    "gaps_validation": "Enter at least one answer for the blanks.",
+    "match_validation": "Add at least 2 prompt/match pairs.",
+    "add_pair": "Add pair",
+    "attach_image": "Attach Image",
+    "attach_audio": "Attach Audio",
+    "attach_passage": "Attach Passage (split-view)",
+    "passage_title": "Passage title (optional)",
+    "passage_text": "Passage text"
   },
   "my_classes": {
     "title": "My classes",
@@ -1098,7 +1124,9 @@
     "status_ended": "Ended",
     "minutes": "{count} min",
     "teacher": "Teacher: {name}",
-    "students": "{count} students"
+    "students": "{count} students",
+    "status_running": "Running",
+    "upcoming_today": "Today"
   },
   "blog_writing": {
     "menu": "Write for the blog",
@@ -1323,7 +1351,9 @@
     "edit": "Edit",
     "delete": "Delete",
     "save": "Save",
-    "action_failed": "Something went wrong. Please try again."
+    "action_failed": "Something went wrong. Please try again.",
+    "retry": "Retry",
+    "saving": "Saving..."
   },
   "teacher_portal": {
     "create_content_btn": "Create Homework / Quiz",
@@ -1424,5 +1454,49 @@
     "mark_correct": "Correct",
     "mark_wrong": "Wrong",
     "mark_pending": "Not marked"
+  },
+  "teacher_schedule": {
+    "hour": "Hour",
+    "minute": "Min",
+    "invalid_time": "Please enter a valid time (hour 1-12, minute 00-59).",
+    "open_duration": "Opened",
+    "recurrence": "Repeat",
+    "recurrence_none": "One-time",
+    "recurrence_weekly": "Weekly",
+    "recurrence_monthly": "Monthly"
+  },
+  "teacher_filters": {
+    "course": "Course",
+    "all_courses": "All courses",
+    "group": "Group",
+    "all_groups": "All groups",
+    "student": "Student",
+    "all_students": "All students",
+    "date": "Date",
+    "clear": "Clear filters"
+  },
+  "teacher_lessons": {
+    "new_folder": "New Folder",
+    "folder_name": "Folder name",
+    "all_folders": "All Lessons",
+    "search_hint": "Search folders and lessons...",
+    "upload_html": "Upload HTML File",
+    "upload_pptx": "Upload PowerPoint",
+    "choose_file": "Choose File",
+    "file_type_error": "Only .html, .ppt, or .pptx files are allowed.",
+    "shared_badge": "Shared by Academy",
+    "open_pptx": "Open / Download"
+  },
+  "teacher_announcements": {
+    "title": "Announcements",
+    "subtitle": "Create and filter targeted announcements by course, group, student, and date.",
+    "new": "New Announcement",
+    "empty": "No announcements found for the current filters.",
+    "field_title": "Title",
+    "field_content": "Message",
+    "required": "Please enter both title and message.",
+    "students_optional": "Target specific students (optional)",
+    "schedule_date": "Schedule date (optional)",
+    "send": "Publish Announcement"
   }
 }
