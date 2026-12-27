@@ -1532,5 +1532,19 @@
     "added": "{} student(s) added to {}.",
     "cancel": "Cancel",
     "seats_warning": "Only {} seat(s) left in this group."
+  },
+  "teacher_session_actions": {
+    "done": "Done",
+    "cancel": "Cancel",
+    "done_saved": "Marked done.",
+    "cancelled_saved": "Session cancelled.",
+    "cancel_title": "Cancel this session?",
+    "who": "Who cancelled?",
+    "by_student": "The student",
+    "by_teacher": "I did (the teacher)",
+    "reason": "Why? (required)",
+    "keep": "Keep the session",
+    "cancel_confirm": "Cancel session",
+    "crm_note": "This session comes from the academy's schedule (CRM): change its date, time, length or Zoom link here. Support is told."
   }
 }
