@@ -847,7 +847,13 @@
     "marking_with_ai": "Marking with AI…",
     "ai_draft_ready": "AI drafted marks for {count} answers. Review and edit before saving.",
     "ai_review_note": "AI only suggests a draft — review and edit before saving.",
-    "ai_error": "Couldn't run AI marking. Please try again."
+    "ai_error": "Couldn't run AI marking. Please try again.",
+    "assign_as": "Assign as",
+    "real_test_scope": "What to assign",
+    "full_real_test": "Full Real Test (all modules)",
+    "real_test_module_note": "Students will take only this selected module with its timer and questions.",
+    "target_whole_course": "Assign to all students in selected course",
+    "target_groups": "Assign to group(s) (optional)"
   },
   "teacher_workbench": {
     "title": "To mark",
@@ -1485,7 +1491,15 @@
     "choose_file": "Choose File",
     "file_type_error": "Only .html, .ppt, or .pptx files are allowed.",
     "shared_badge": "Shared by Academy",
-    "open_pptx": "Open / Download"
+    "open_pptx": "Open / Download",
+    "move": "Move",
+    "move_title": "Move Lessons to Folder",
+    "destination_folder": "Destination folder",
+    "root_folder": "All Lessons (Root / Outside folders)",
+    "select_files_to_move": "Select files to move",
+    "moved_success": "Moved {count} lesson(s) to {folder}.",
+    "drop_here": "Drop here to move",
+    "drag_hint": "Drag onto a folder to move"
   },
   "teacher_announcements": {
     "title": "Announcements",
