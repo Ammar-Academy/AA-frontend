@@ -50,3 +50,7 @@
 ## Free tools
 
 - [DSAT Vocabulary Challenge](https://ammar-academy.com/vocabulary/): a free interactive game for about 500 essential Digital SAT words.
+- [American Diploma total calculator](https://ammar-academy.com/american-diploma-calculator/): estimates an Egyptian American Diploma student's equivalency total from the school GPA, SAT or EST score and the Arabic and history exam, under the new (40/40/20) and old (40/60) systems, and the SAT score needed for a target total.
+- [500 important IELTS Reading words](https://ammar-academy.com/ielts/vocabulary/): the first 50 academic words with meanings and IELTS-style examples, and a free PDF of all 500.
+- [Free SAT placement test](https://ammar-academy.com/sat/placement-test/): a 20-question, 25-minute Reading and Writing test scored out of 800.
+- [Free IELTS placement test](https://ammar-academy.com/ielts/placement-test/): one part of each of the four skills, with a level report.
