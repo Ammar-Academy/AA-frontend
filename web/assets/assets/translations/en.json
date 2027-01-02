@@ -1732,7 +1732,7 @@
     "create_quiz_link": "Build a new quiz",
     "select_session": "Zoom Session",
     "select_session_hint": "Link to an upcoming Zoom class (optional)",
-    "no_session": "Standalone (share guest link)",
+    "no_session": "Standalone (no class)",
     "zoom_link_label": "Zoom Link",
     "zoom_url_hint": "https://zoom.us/j/...",
     "open_zoom": "Open Zoom",
@@ -1749,8 +1749,8 @@
     "control_live_label": "Live Quiz",
     "progress_label": "Progress: {current} of {total}",
     "zoom_btn": "Zoom",
-    "guest_link_btn": "Guest link",
-    "guest_link_copied": "Guest join link copied.",
+    "guest_link_btn": "Copy Guest Link",
+    "guest_link_copied": "Copied! Share this link with guests.",
     "end_btn": "End Quiz",
     "questions_sidebar": "Questions",
     "q_status_done": "Done",
@@ -1862,6 +1862,7 @@
     "no_items_in_source": "No items available in this category yet.",
     "real_test_module_label": "Module",
     "real_test_all_modules": "All modules (Full Real Test)",
-    "questions_count_short": "{count} Qs"
+    "questions_count_short": "{count} Qs",
+    "guest_link_always_included": "A shareable guest link is automatically included for every live quiz (even when linked to a class)."
   }
 }
