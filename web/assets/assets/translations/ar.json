@@ -1733,7 +1733,7 @@
     "create_quiz_link": "بناء كويز جديد",
     "select_session": "حصة الزوم",
     "select_session_hint": "اربطه بحصة زوم قادمة (اختياري)",
-    "no_session": "بدون حصة (مشاركة رابط الضيف)",
+    "no_session": "بدون حصة (كويز مستقل)",
     "zoom_link_label": "لينك الزوم",
     "zoom_url_hint": "https://zoom.us/j/...",
     "open_zoom": "افتح الزوم",
@@ -1750,8 +1750,8 @@
     "control_live_label": "كويز مباشر",
     "progress_label": "التقدم: {current} من {total}",
     "zoom_btn": "الزوم",
-    "guest_link_btn": "رابط الضيف",
-    "guest_link_copied": "تم نسخ رابط دخول الضيوف.",
+    "guest_link_btn": "نسخ رابط الضيف",
+    "guest_link_copied": "تم النسخ! شارك هذا الرابط مع الضيوف.",
     "end_btn": "إنهاء الكويز",
     "questions_sidebar": "الأسئلة",
     "q_status_done": "تم",
@@ -1863,6 +1863,7 @@
     "no_items_in_source": "لا توجد عناصر متاحة في هذا القسم بعد.",
     "real_test_module_label": "الموديول",
     "real_test_all_modules": "كل الموديولات (الامتحان بالكامل)",
-    "questions_count_short": "{count} سؤال"
+    "questions_count_short": "{count} سؤال",
+    "guest_link_always_included": "يتم إنشاء رابط ضيوف تلقائياً لكل كويز لايف (حتى عند ربطه بحصة) ليدخل الطلبة والضيوف معاً."
   }
 }
