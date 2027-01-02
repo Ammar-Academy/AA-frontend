@@ -1853,6 +1853,15 @@
     "student_ended_title": "Quiz Ended",
     "student_ended_body": "All your answers were saved — your teacher has the full report.",
     "student_back_home": "Back to Home",
-    "student_reconnecting": "Connection paused — reconnecting..."
+    "student_reconnecting": "Connection paused — reconnecting...",
+    "source_type_label": "Choose source",
+    "source_quizzes": "Quizzes",
+    "source_unit_quizzes": "Unit Quizzes",
+    "source_real_tests": "Real Tests",
+    "search_source_hint": "Search by title or course...",
+    "no_items_in_source": "No items available in this category yet.",
+    "real_test_module_label": "Module",
+    "real_test_all_modules": "All modules (Full Real Test)",
+    "questions_count_short": "{count} Qs"
   }
 }

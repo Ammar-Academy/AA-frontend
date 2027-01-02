@@ -1854,6 +1854,15 @@
     "student_ended_title": "انتهى الكويز",
     "student_ended_body": "تم حفظ جميع إجاباتك — النتيجة النهائية في التقرير عند المدرس.",
     "student_back_home": "العودة للرئيسية",
-    "student_reconnecting": "الاتصال انقطع — جاري إعادة الاتصال..."
+    "student_reconnecting": "الاتصال انقطع — جاري إعادة الاتصال...",
+    "source_type_label": "اختر المصدر",
+    "source_quizzes": "الكويزات",
+    "source_unit_quizzes": "كويزات الوحدات",
+    "source_real_tests": "الامتحانات الحقيقية",
+    "search_source_hint": "ابحث بالاسم أو الكورس...",
+    "no_items_in_source": "لا توجد عناصر متاحة في هذا القسم بعد.",
+    "real_test_module_label": "الموديول",
+    "real_test_all_modules": "كل الموديولات (الامتحان بالكامل)",
+    "questions_count_short": "{count} سؤال"
   }
 }
