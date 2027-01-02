@@ -1865,5 +1865,17 @@
     "real_test_all_modules": "كل الموديولات (الامتحان بالكامل)",
     "questions_count_short": "{count} سؤال",
     "guest_link_always_included": "يتم إنشاء رابط ضيوف تلقائياً لكل كويز لايف (حتى عند ربطه بحصة) ليدخل الطلبة والضيوف معاً."
+  },
+  "group_select": {
+    "select_all_in_group": "تحديد كل طلاب الجروب ({count})",
+    "deselect_all": "إلغاء التحديد",
+    "selected_in_group": "تم تحديد {selected} من {total} في هذا الجروب"
+  },
+  "plan_unlock": {
+    "watch_to_unlock": "شاهد فيديو الشرح لفتح الواجب التالي.",
+    "mark_watched": "تمت مشاهدة الشرح",
+    "explanation_watched": "تمت مشاهدة الشرح",
+    "unlocked_by_teacher": "فتحه المدرس",
+    "next_unlocked_toast": "تم تسجيل مشاهدة الشرح — فُتح الواجب التالي!"
   }
 }
