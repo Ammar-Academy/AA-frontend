@@ -1864,5 +1864,17 @@
     "real_test_all_modules": "All modules (Full Real Test)",
     "questions_count_short": "{count} Qs",
     "guest_link_always_included": "A shareable guest link is automatically included for every live quiz (even when linked to a class)."
+  },
+  "group_select": {
+    "select_all_in_group": "Select all in this group ({count})",
+    "deselect_all": "Deselect all",
+    "selected_in_group": "{selected} of {total} selected in this group"
+  },
+  "plan_unlock": {
+    "watch_to_unlock": "Watch the explanation video to unlock the next homework.",
+    "mark_watched": "Mark explanation watched",
+    "explanation_watched": "Explanation watched",
+    "unlocked_by_teacher": "Unlocked by teacher",
+    "next_unlocked_toast": "Explanation recorded — next homework unlocked!"
   }
 }
