@@ -1,6 +1,6 @@
 # Ammar Academy (أكاديمية عمار)
 
-> Ammar Academy is an online test-prep academy in Egypt for the SAT, EST, ACT and IELTS. It serves American Diploma students (grades 10–12) and their parents, and IELTS candidates, with live Zoom classes, recorded lessons, weekly study plans, full mock tests, weekly progress reports for parents and personal follow-up. Teaching is in Egyptian Arabic and English. Last updated: 2026-12-27.
+> Ammar Academy is an online test-prep academy in Egypt for the SAT, EST, ACT and IELTS. It serves American Diploma students (grades 10–12) and their parents, and IELTS candidates, with live Zoom classes, recorded lessons, weekly study plans, full mock tests, weekly progress reports for parents and personal follow-up. Teaching is in Egyptian Arabic and English. Last updated: 2027-01-02.
 
 - Website: https://ammar-academy.com/
 - Phone: +20 108 054 8078 (01080548078)
@@ -32,7 +32,7 @@
 - [Digital SAT: شكل الامتحان على Bluebook والوحدات التكيّفية](https://ammar-academy.com/blog/digital-sat-bluebook/): شكل امتحان Digital SAT 2026: عدد الأسئلة والوقت لكل وحدة، إزاي الوحدات التكيّفية (Adaptive) بتشتغل، أدوات Bluebook، والأجهزة المسموحة، وإزاي تتدرب على الامتحانات الرسمية.
 - [إزاي تستخدم Desmos في SAT Math وتوفّر وقت](https://ammar-academy.com/blog/desmos-sat-math/): إزاي تستخدم آلة Desmos الحاسبة جوه Bluebook في SAT Math: حل المعادلات بالرسم، أنظمة المعادلات، رأس الدالة التربيعية، المتباينات، وأمتى تحل بالورقة أسرع.
 - [IELTS Writing Task 2: إزاي تكتب مقال يجيب 7](https://ammar-academy.com/blog/ielts-writing-task-2/): شرح IELTS Writing Task 2 بالعربي: بيتصحح إزاي (4 معايير)، شكل المقال في 4 فقرات، تقسيم الـ40 دقيقة، وأكتر الغلطات اللي بتنزّل الـBand، مع خطوات توصل بيها لـ7.
-- [خطة مذاكرة SAT في 8 أسابيع قبل امتحان مارس](https://ammar-academy.com/blog/sat-study-plan/): خطة مذاكرة SAT أسبوع بأسبوع لمدة 8 أسابيع قبل امتحان 6 مارس 2027: امتحان تجريبي في الأول، تركيز على الأضعف، امتحانات كاملة على Bluebook، ومراجعة الغلطات.
+- [خطة مذاكرة SAT في 8 أسابيع قبل امتحان مارس](https://ammar-academy.com/blog/sat-study-plan/): خطة مذاكرة السات أسبوع بأسبوع لمدة 8 أسابيع قبل امتحان 6 مارس 2027، وخطة 12 أسبوع لو هتمتحن 1 مايو: امتحانات تجريبية على Bluebook، وتركيز على الأضعف، ومراجعة الغلطات.
 - [EST 2026: الشكل الجديد لامتحان الـLiteracy](https://ammar-academy.com/blog/est-literacy-2026/): الشكل الجديد لامتحان EST I Literacy 2026: امتحان واحد 85 سؤال في 90 دقيقة بدل Literacy 1 وLiteracy 2، الوحدات التلاتة، الفرق عن القديم، وإزاي تذاكر له.
 - [IELTS Speaking Part 2: إزاي تتكلم دقيقتين من غير ما تقف](https://ammar-academy.com/blog/ielts-speaking-part-2/): شرح IELTS Speaking Part 2 بالعربي: الـCue Card، إزاي تستغل دقيقة التحضير، طريقة تتكلم بيها دقيقتين من غير ما تقف، والمعايير اللي بيتصحح عليها الـSpeaking.
 - [إمتى ابنك يبدأ يذاكر SAT؟ Grade 10 ولا 11](https://ammar-academy.com/blog/when-to-start-sat/): إمتى طالب الدبلومة الأمريكية يبدأ مذاكرة الـSAT: Grade 10 ولا 11؟ مقارنة الاختيارين، وجدول زمني لأول محاولة والمحاولة التانية قبل التنسيق، ونصايح لولي الأمر.
